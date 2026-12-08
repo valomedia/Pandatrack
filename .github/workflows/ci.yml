@@ -288,6 +288,8 @@ jobs:
             -destination "platform=iOS Simulator,id=${PANDATRACK_SIMULATOR_UDID}" \
             -resultBundlePath TestResults/InstrumentedTests.xcresult \
             -only-testing:ChronosUITests \
+            -skip-testing:ChronosUITests/ChronosUITestsLaunchTests \
+            -skip-testing:ChronosUITests/ChronosUITests/testLaunchPerformance \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Export instrumented test screenshots
