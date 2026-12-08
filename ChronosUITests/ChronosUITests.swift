@@ -67,7 +67,7 @@ class ChronosUITests: XCTestCase {
                 .firstMatch
         XCTAssertTrue(entry.waitForExistence(timeout: 5))
 
-        addScreenshotAttachment(named: "created-time-entry", from: app)
+        addScreenshotAttachment(named: "created-time-entry")
     }
 
     /// Show the add-entry form through the real application UI.
@@ -85,7 +85,7 @@ class ChronosUITests: XCTestCase {
         addEntryButton.tap()
 
         XCTAssertTrue(app.textFields["Name"].waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "add-time-entry-form", from: app)
+        addScreenshotAttachment(named: "add-time-entry-form")
     }
 
     /// Measure how long it takes to launch the application.

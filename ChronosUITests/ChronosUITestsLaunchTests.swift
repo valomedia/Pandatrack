@@ -61,7 +61,7 @@ class ChronosUITestsLaunchTests: XCTestCase {
         app.launchArguments.append("--reset-persistent-store")
         app.launch()
 
-        addScreenshotAttachment(named: "launch-screen", from: app)
+        addScreenshotAttachment(named: "launch-screen")
     }
 
 }
