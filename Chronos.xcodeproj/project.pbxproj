@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		69C1BB6ADE76983A55809D0E /* Pods_ChronosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 50582A4242525BCC6DE7D5E7 /* Pods_ChronosTests.framework */; };
-		C47DAA0619020C0FD0406DC3 /* Pods_Chronos__iOS_.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 120BFA86A6D6F402E3F0BBE4 /* Pods_Chronos__iOS_.framework */; };
+		E94000000000000000000001 /* ObservedOptionalObject in Frameworks */ = {isa = PBXBuildFile; productRef = E94000000000000000000003 /* ObservedOptionalObject */; };
+		E94000000000000000000002 /* OrderedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = E94000000000000000000004 /* OrderedCollections */; };
 		E14C3D8B29466C7300495826 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = E14C3D8A29466C7300495826 /* Settings.bundle */; };
 		E164C81F28C96B830084B829 /* View+if.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E971D3AC3B5A7DB23C372F /* View+if.swift */; };
 		E1F9AC46293E0B0000330CDA /* EntryTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E9770682748523C48F2078 /* EntryTimerView.swift */; };
@@ -271,12 +271,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		120BFA86A6D6F402E3F0BBE4 /* Pods_Chronos__iOS_.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Chronos__iOS_.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		23FF39E9E838C4C58F7E8EDD /* Pods-ChronosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ChronosTests.debug.xcconfig"; path = "Target Support Files/Pods-ChronosTests/Pods-ChronosTests.debug.xcconfig"; sourceTree = "<group>"; };
-		50582A4242525BCC6DE7D5E7 /* Pods_ChronosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ChronosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		85E54EE81F68F19097FC3082 /* Pods-ChronosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ChronosTests.release.xcconfig"; path = "Target Support Files/Pods-ChronosTests/Pods-ChronosTests.release.xcconfig"; sourceTree = "<group>"; };
-		A41EF18F2A01F1DE43D0E337 /* Pods-Chronos (iOS).debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Chronos (iOS).debug.xcconfig"; path = "Target Support Files/Pods-Chronos (iOS)/Pods-Chronos (iOS).debug.xcconfig"; sourceTree = "<group>"; };
-		D578DDD6AAEA9D7EF6DAC885 /* Pods-Chronos (iOS).release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Chronos (iOS).release.xcconfig"; path = "Target Support Files/Pods-Chronos (iOS)/Pods-Chronos (iOS).release.xcconfig"; sourceTree = "<group>"; };
 		E14C3D8A29466C7300495826 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = Settings.bundle; path = Chronos/Settings.bundle; sourceTree = SOURCE_ROOT; };
 		E1EE0D3029633FB8009371EE /* Chronos--iOS--Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Chronos--iOS--Info.plist"; sourceTree = "<group>"; };
 		E164C80728C960C10084B829 /* ChronosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChronosTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -542,7 +536,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				69C1BB6ADE76983A55809D0E /* Pods_ChronosTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -557,7 +550,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C47DAA0619020C0FD0406DC3 /* Pods_Chronos__iOS_.framework in Frameworks */,
+				E94000000000000000000001 /* ObservedOptionalObject in Frameworks */,
+				E94000000000000000000002 /* OrderedCollections in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -567,8 +561,6 @@
 		E1750BEA2947C95B00105378 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				120BFA86A6D6F402E3F0BBE4 /* Pods_Chronos__iOS_.framework */,
-				50582A4242525BCC6DE7D5E7 /* Pods_ChronosTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -735,7 +727,6 @@
 				E9E97FE24AA5DE61A1C9D611 /* ChronosUITests */,
 				E1750BEA2947C95B00105378 /* Frameworks */,
 				E9E9796A208E4EA53592C3F8 /* LICENSE */,
-				F024A9FACEEB97075D07D3CA /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -943,18 +934,6 @@
 			path = ChronosUITests;
 			sourceTree = "<group>";
 		};
-		F024A9FACEEB97075D07D3CA /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				A41EF18F2A01F1DE43D0E337 /* Pods-Chronos (iOS).debug.xcconfig */,
-				D578DDD6AAEA9D7EF6DAC885 /* Pods-Chronos (iOS).release.xcconfig */,
-				23FF39E9E838C4C58F7E8EDD /* Pods-ChronosTests.debug.xcconfig */,
-				85E54EE81F68F19097FC3082 /* Pods-ChronosTests.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -962,7 +941,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E164C80D28C960C20084B829 /* Build configuration list for PBXNativeTarget "ChronosTests" */;
 			buildPhases = (
-				0A8DC20748B44461B140115F /* [CP] Check Pods Manifest.lock */,
 				E164C80328C960C10084B829 /* Sources */,
 				E164C80428C960C10084B829 /* Frameworks */,
 				E164C80528C960C10084B829 /* Resources */,
@@ -999,18 +977,20 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E9E97BAE35238E1F148C71C8 /* Build configuration list for PBXNativeTarget "Chronos (iOS)" */;
 			buildPhases = (
-				A6E29111AE541735F34C85BA /* [CP] Check Pods Manifest.lock */,
 				E194DE752823F6AF0086E372 /* Run swiftgen */,
 				E9E97008C85AFB52B1E62443 /* Sources */,
 				E9E97738D0913D40A08D748A /* Frameworks */,
 				E9E9715705BD500D8A65A6AB /* Resources */,
-				B9A222B3F4BDE75C183671C9 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = "Chronos (iOS)";
+			packageProductDependencies = (
+				E94000000000000000000003 /* ObservedOptionalObject */,
+				E94000000000000000000004 /* OrderedCollections */,
+			);
 			productName = "Chronos (iOS)";
 			productReference = E9E97A0E3BCD9B16EC444870 /* Pandatrack.app */;
 			productType = "com.apple.product-type.application";
@@ -1044,6 +1024,10 @@
 				Base,
 			);
 			mainGroup = E9E977D591C20B87BADC8590;
+			packageReferences = (
+				E94000000000000000000005 /* XCRemoteSwiftPackageReference "observed-optional-object" */,
+				E94000000000000000000006 /* XCRemoteSwiftPackageReference "swift-collections" */,
+			);
 			productRefGroup = E9E97064E5A24A1ABC72684B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -1084,70 +1068,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0A8DC20748B44461B140115F /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-ChronosTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		A6E29111AE541735F34C85BA /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Chronos (iOS)-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B9A222B3F4BDE75C183671C9 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Chronos (iOS)/Pods-Chronos (iOS)-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/ObservedOptionalObject/ObservedOptionalObject.framework",
-				"${BUILT_PRODUCTS_DIR}/OrderedCollections/OrderedCollections.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ObservedOptionalObject.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OrderedCollections.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Chronos (iOS)/Pods-Chronos (iOS)-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		E194DE752823F6AF0086E372 /* Run swiftgen */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1475,7 +1395,6 @@
 /* Begin XCBuildConfiguration section */
 		E164C80E28C960C20084B829 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 23FF39E9E838C4C58F7E8EDD /* Pods-ChronosTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -1496,7 +1415,6 @@
 		};
 		E164C80F28C960C20084B829 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 85E54EE81F68F19097FC3082 /* Pods-ChronosTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -1557,7 +1475,6 @@
 		};
 		E9E97A5C4FF5AA68965EC475 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D578DDD6AAEA9D7EF6DAC885 /* Pods-Chronos (iOS).release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1649,7 +1566,6 @@
 		};
 		E9E97E533F35BEDAAFC870EF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A41EF18F2A01F1DE43D0E337 /* Pods-Chronos (iOS).debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1784,6 +1700,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E94000000000000000000005 /* XCRemoteSwiftPackageReference "observed-optional-object" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/fourplusone/observed-optional-object.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.1.1;
+			};
+		};
+		E94000000000000000000006 /* XCRemoteSwiftPackageReference "swift-collections" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-collections.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E94000000000000000000003 /* ObservedOptionalObject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E94000000000000000000005 /* XCRemoteSwiftPackageReference "observed-optional-object" */;
+			productName = ObservedOptionalObject;
+		};
+		E94000000000000000000004 /* OrderedCollections */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E94000000000000000000006 /* XCRemoteSwiftPackageReference "swift-collections" */;
+			productName = OrderedCollections;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		E9E97F37D607CE417A672CF9 /* Chronos.xcdatamodeld */ = {

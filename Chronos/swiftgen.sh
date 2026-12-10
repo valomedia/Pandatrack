@@ -18,11 +18,10 @@ if [[ -z "${SRCROOT:-}" ]]; then
   SRCROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fi
 
-PODS_ROOT="${PODS_ROOT:-${SRCROOT}/Pods}"
-SWIFTGEN="${PODS_ROOT}/SwiftGen/bin/swiftgen"
+SWIFTGEN="${SRCROOT}/Tools/.build/release/swiftgen"
 
 if [[ ! -x "${SWIFTGEN}" ]]; then
-  echo "error: SwiftGen is not installed. Run 'pod install --repo-update' to install it." >&2
+  echo "error: SwiftGen is not built. Run './scripts/bootstrap.sh' before building in Xcode." >&2
   exit 1
 fi
 

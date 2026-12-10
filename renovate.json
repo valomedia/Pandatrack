@@ -1,4 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>valomedia/renovate-config"]
+  "extends": ["github>valomedia/renovate-config"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track exact SwiftPM requirements in the Xcode project; the Swift manager only reads Package.swift.",
+      "managerFilePatterns": ["/^Chronos\\.xcodeproj/project\\.pbxproj$/"],
+      "matchStrings": [
+        "isa = XCRemoteSwiftPackageReference;\\s+repositoryURL = \"https://github\\.com/(?<depName>[^\"]+)\\.git\";\\s+requirement = \\{\\s+kind = exactVersion;\\s+version = (?<currentValue>[^;]+);"
+      ],
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver",
+      "extractVersionTemplate": "^v?(?<version>\\d+\\.\\d+\\.\\d+)$"
+    }
+  ]
 }
