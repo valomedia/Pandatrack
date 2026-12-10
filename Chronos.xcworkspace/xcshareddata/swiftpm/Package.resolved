@@ -1,0 +1,23 @@
+{
+  "pins" : [
+    {
+      "identity" : "observed-optional-object",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fourplusone/observed-optional-object.git",
+      "state" : {
+        "revision" : "74aa40a398688b90ee7724797861185e5a696aca",
+        "version" : "0.1.1"
+      }
+    },
+    {
+      "identity" : "swift-collections",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-collections.git",
+      "state" : {
+        "revision" : "937e904258d22af6e447a0b72c0bc67583ef64a2",
+        "version" : "1.0.4"
+      }
+    }
+  ],
+  "version" : 2
+}

@@ -22,8 +22,8 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
-      - name: Install CocoaPods dependencies
-        run: pod install --repo-update
+      - name: Bootstrap SwiftPM dependencies
+        run: ./scripts/bootstrap.sh
 
       - name: Create iOS simulator
         run: |
@@ -44,8 +44,8 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
-      - name: Install CocoaPods dependencies
-        run: pod install --repo-update
+      - name: Bootstrap SwiftPM dependencies
+        run: ./scripts/bootstrap.sh
 
       - name: Create iOS simulator
         run: |
@@ -240,8 +240,8 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
-      - name: Install CocoaPods dependencies
-        run: pod install --repo-update
+      - name: Bootstrap SwiftPM dependencies
+        run: ./scripts/bootstrap.sh
 
       - name: Create iOS simulator
         run: |
@@ -269,8 +269,8 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
-      - name: Install CocoaPods dependencies
-        run: pod install --repo-update
+      - name: Bootstrap SwiftPM dependencies
+        run: ./scripts/bootstrap.sh
 
       - name: Create iOS simulator
         run: |
