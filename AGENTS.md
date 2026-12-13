@@ -6,11 +6,13 @@
 - Source is Swift/SwiftUI with Core Data and a SwiftGen build phase.
 
 ## Commands
-- `pod install --repo-update` - install CocoaPods dependencies before opening the app.
+- `./scripts/bootstrap.sh` - build SwiftGen with SwiftPM and resolve app packages on macOS with Xcode selected.
+  Rerun after dependency changes or deleting `Tools/.build`.
 - `open Chronos.xcworkspace` - open the app in Xcode for local development.
-- `xcodebuild -workspace Chronos.xcworkspace -scheme "Chronos (iOS)" -destination 'platform=iOS Simulator,name=<installed simulator>' build` - build the app on macOS with Xcode.
-- `xcodebuild -workspace Chronos.xcworkspace -scheme "Chronos (iOS)" -destination 'platform=iOS Simulator,name=<installed simulator>' test` - run unit and UI tests on macOS with Xcode.
-- `SRCROOT="$PWD" Chronos/swiftgen.sh` - regenerate SwiftGen outputs after running `pod install`.
+- `xcodebuild -workspace Chronos.xcworkspace -scheme Pandatrack -destination 'platform=iOS Simulator,name=<installed simulator>' build` - build the app on macOS with Xcode.
+- `xcodebuild -workspace Chronos.xcworkspace -scheme Pandatrack -destination 'platform=iOS Simulator,name=<installed simulator>' test` - run unit and UI tests on macOS with Xcode.
+- `./scripts/lint.sh` - run Xcode static analysis after bootstrap.
+- `SRCROOT="$PWD" Chronos/swiftgen.sh` - regenerate SwiftGen outputs after bootstrap.
 
 ## Structure
 - `Chronos/ChronosApp.swift` - SwiftUI app entry point.
@@ -25,12 +27,19 @@
 - `ChronosTests/` and `ChronosUITests/` - XCTest targets.
 
 ## Dependencies and generation
-- CocoaPods dependencies are declared in `Podfile`.
-  Run `pod install --repo-update` and open `Chronos.xcworkspace`, not `Chronos.xcodeproj`.
-- The app target depends on `ObservedOptionalObject`, `OrderedCollections`, and `SwiftGen` through CocoaPods.
-- `Podspecs/ObservedOptionalObject.podspec` provides a local podspec for the SwiftPM-only ObservedOptionalObject package.
-- The app target has a `Run swiftgen` build phase that executes `Chronos/swiftgen.sh`.
-  The script invokes the CocoaPods-managed SwiftGen binary at `Pods/SwiftGen/bin/swiftgen`.
+- `Chronos.xcodeproj/project.pbxproj` declares exact SwiftPM requirements for
+  `fourplusone/observed-optional-object` and `apple/swift-collections`.
+  Their `ObservedOptionalObject` and `OrderedCollections` products are linked to the app.
+- `Tools/Package.swift` declares SwiftGen as a separate macOS executable dependency.
+  Bootstrap builds it at `Tools/.build/release/swiftgen` with its resource bundles intact.
+- The app target's `Run swiftgen` phase executes `Chronos/swiftgen.sh` before Sources.
+  It invokes the already-built host tool, not SwiftPM inside the iOS build environment.
+- Commit `Tools/Package.resolved` and `Chronos.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+  Open the workspace consistently so Xcode uses the workspace lockfile.
+- Renovate's native Swift manager reads the tools manifest;
+  the custom manager in `renovate.json` reads exact Xcode package requirements.
+  Rerun bootstrap and commit lockfile changes after updates.
+  Swift transitive lockfile maintenance is manual; see `README.md`.
 - SwiftGen outputs are `Chronos/Models/Assets+Generated.swift`,
   `Chronos/Models/CoreData+Generated.swift`,
   `Chronos/Models/Settings+Generated.swift`, and
