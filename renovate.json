@@ -13,5 +13,14 @@
       "versioningTemplate": "semver",
       "extractVersionTemplate": "^v?(?<version>\\d+\\.\\d+\\.\\d+)$"
     }
+  ],
+  "packageRules": [
+    {
+      "description": "Automerge stable minor updates when CI passes.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": ">=1.0.0",
+      "automerge": true,
+      "automergeType": "pr"
+    }
   ]
 }
