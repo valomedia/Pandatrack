@@ -12,6 +12,10 @@
 #
 
 $(SRCROOT)/Chronos/swiftgen.yml
+$(SRCROOT)/Chronos/swiftgen.sh
+$(SRCROOT)/Tools/Package.swift
+$(SRCROOT)/Tools/Package.resolved
+$(SRCROOT)/Tools/.build/release/swiftgen
 
 $(SRCROOT)/Chronos/Templates/Assets.stencil
 $(SRCROOT)/Chronos/Templates/CoreData.stencil

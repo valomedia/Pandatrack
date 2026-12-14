@@ -4,10 +4,11 @@ A time-tracker for iOS.
 
 ## Development
 
-Install CocoaPods dependencies before opening the project:
+On macOS with Xcode selected, bootstrap Swift Package Manager dependencies
+before opening the workspace:
 
 ```sh
-pod install --repo-update
+./scripts/bootstrap.sh
 open Chronos.xcworkspace
 ```
 
