@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: CurrencyAttributeListDeclaration
 
+/// Defines a persisted monetary-list attribute with an optional default list of amounts and codes.
 @objc(CurrencyAttributeListDeclaration)
 final class CurrencyAttributeListDeclaration: BuiltinAttributeDeclaration {
 

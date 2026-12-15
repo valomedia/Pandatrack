@@ -8,16 +8,25 @@ import Foundation
 
 // MARK: PomodoroTimer
 
+/// Publishes progress through repeating pomodoro intervals measured from a fixed start date.
+///
+/// Stopping display updates does not pause elapsed wall-clock time.
+///
 class PomodoroTimer: ObservableObject {
 
     // MARK: - Life cycle methods
 
-    /// Initialize a PomodoroTimer with a TimeInterval.
+    /// Creates a stopped timer with zero elapsed time and the supplied pomodoro duration.
     ///
-    /// - Note: Use `startTimer()` to the start the Timer.
+    /// Use `startTimer()` to begin updates and catch up to elapsed time since `startDate`.
+    /// Fractional seconds in `timeInterval` are truncated, and total minutes use integer division.
+    ///
     /// - Parameters:
-    ///     - startDate: A start Date for the timer. Defaults to now.
-    ///     - timeInterval: A TimeInterval for the length of each pomodoro, defaults to 25 minutes.
+    ///     - startDate: The reference start date, defaulting to now.
+    ///     - timeInterval: The duration of each repeating pomodoro, defaulting to 25 minutes.
+    /// - Precondition: `timeInterval` must convert to a positive, representable `Int` number of seconds.
+    ///   A zero total would cause division by zero when the timer updates.
+    ///   Use a start date no later than the update time for nonnegative progress.
     ///
     init(startDate: Date = Date(), timeInterval: TimeInterval = TimeInterval(25 * 60)) {
         self.startDate = startDate
@@ -48,11 +57,13 @@ class PomodoroTimer: ObservableObject {
     ///
     @Published var secondsElapsed: Int
 
-    /// The number of seconds in the corrent pomodoro that are still remaining.
+    /// The number of seconds in the current pomodoro that are still remaining.
     ///
     @Published var secondsRemaining: Int
 
-    /// The progress of the current pomodoro as a floating-point value between 0 and 1.
+    /// The elapsed fraction of the current pomodoro, from zero up to but not including one.
+    ///
+    /// Resets to zero at each interval boundary for a positive duration and nonfuture start date.
     ///
     @Published var progress: Double
 
@@ -60,7 +71,9 @@ class PomodoroTimer: ObservableObject {
     ///
     @Published var minutesElapsed: Int
 
-    /// The number of minutes in the current pomodoro that are still remaining.
+    /// The total whole minutes minus elapsed whole minutes in the current pomodoro.
+    ///
+    /// This is not a conversion of `secondsRemaining` to whole minutes.
     ///
     @Published var minutesRemaining: Int
 
@@ -70,11 +83,10 @@ class PomodoroTimer: ObservableObject {
 
     // MARK: - Methods
 
-    /// Start the Timer.
+    /// Starts periodic updates on the current run loop unless they are already active.
     ///
-    /// This with start the Timer, notifying every observer once a second. This is unrelated the the progress of the
-    /// actual pomodoro. Rather if the Timer is stopped and later restarted, it will just skip ahead to the correct
-    /// time in the pomodoro, to give the impression that the pomodoro has always been running.
+    /// Requests updates at 60 Hz, computing whole seconds since `startDate` modulo `totalSeconds`.
+    /// Restarting catches up to wall-clock time rather than resuming a paused countdown.
     ///
     func startTimer() {
         if timerStopped {
@@ -90,8 +102,9 @@ class PomodoroTimer: ObservableObject {
 
     /// Stop the Timer.
     ///
-    /// This will stop the Timer. It will not stop the actual pomodoro. This method is only used to prevent pointless
-    /// churn when the pomodoro isn't actually visible on screen.
+    /// Stops periodic updates without changing `startDate` or the last published values.
+    /// Use this to avoid churn while the pomodoro is not visible;
+    /// elapsed wall-clock time still counts when updates resume.
     ///
     func stopTimer() {
         timer?.invalidate()

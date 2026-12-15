@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: EntriesTab
 
+/// Lists completed entries by day with name search and a modal for creating entries.
 struct EntriesTab: View {
 
     // MARK: - Properties

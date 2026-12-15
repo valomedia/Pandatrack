@@ -8,11 +8,13 @@ import Foundation
 
 // MARK: MutablePercentageAttribute
 
+/// An editable integer percentage that can produce immutable snapshots with the same identity.
 @objc(MutablePercentageAttribute)
 class MutablePercentageAttribute: NSObject, MutableBuiltinAttribute {
 
     // MARK: - Life cycle methods
 
+    /// Starts an editable copy with the immutable attribute's percentage and identity.
     convenience init(from immutable: PercentageAttribute) {
         self.init(immutable.percentage, id: immutable.id)
     }
@@ -21,6 +23,7 @@ class MutablePercentageAttribute: NSObject, MutableBuiltinAttribute {
         self.init(from: PercentageAttribute())
     }
 
+    /// Stores a percentage and caller-supplied identity without clamping to 0...100.
     required init(_ percentage: Int, id: UUID) {
         self.percentage = percentage
         self.id = id
@@ -38,8 +41,10 @@ class MutablePercentageAttribute: NSObject, MutableBuiltinAttribute {
 
     var id: UUID
 
+    /// The editable integer percentage; callers are responsible for any range restrictions.
     var percentage: Int
 
+    /// The percentage as `Any`; assignments must cast to `Int` or they trap.
     var value: Any {
         get {
             percentage

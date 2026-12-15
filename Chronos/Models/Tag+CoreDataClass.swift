@@ -9,11 +9,16 @@ import CoreData
 
 // MARK: Tag
 
+/// A hierarchical label that groups time entries independently of their projects.
 @objc(Tag)
 final class Tag: NSManagedObject, Tree {
 
     // MARK: - Life cycle methods
 
+    /// Inserts an unsaved tag, optionally associating entries and parent or child tags.
+    ///
+    /// A nil name becomes empty, and the children builder is evaluated once.
+    /// Nil relationship arguments leave the new object's initial relationships unchanged.
     convenience init(
             _ moc: NSManagedObjectContext,
             name: String? = nil,
@@ -36,6 +41,7 @@ final class Tag: NSManagedObject, Tree {
         }
     }
 
+    /// Inserts a named tree node without assigning entries.
     convenience init(
             _ moc: NSManagedObjectContext,
             name: String,

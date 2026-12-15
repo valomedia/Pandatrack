@@ -12,6 +12,11 @@ import Foundation
 
 extension Array {
 
+    /// Collects a linked chain in traversal order, starting with the supplied value.
+    ///
+    /// Follows `keyPath` until it produces `nil`, including the initial value in the result.
+    /// The chain must terminate; cycles are not detected.
+    ///
     init(collecting value: Element, using keyPath: KeyPath<Element, Element?>) {
         self.init()
         var element: Element? = value

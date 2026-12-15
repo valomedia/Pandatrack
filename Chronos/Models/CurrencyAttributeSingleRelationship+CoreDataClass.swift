@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: CurrencyAttributeSingleRelationship
 
+/// Stores one monetary value for a project and links it to its single-value definition.
 @objc(CurrencyAttributeSingleRelationship)
 final class CurrencyAttributeSingleRelationship: NSManagedObject, AttributeSingleValueRelationship {
 

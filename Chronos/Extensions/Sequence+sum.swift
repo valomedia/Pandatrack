@@ -12,9 +12,9 @@ extension Sequence where Element: AdditiveArithmetic {
 
     // MARK: + sum
 
-    /// Calculetes the total of any sequence with `AdditiveArithmetic` elements.
+    /// Adds the sequence's elements in iteration order, starting from `.zero`.
     ///
-    /// - Returns: The sum of the sequence
+    /// - Returns: The sum of the sequence, or `.zero` when it is empty.
     ///
     func sum() -> Element {
         reduce(.zero, +)

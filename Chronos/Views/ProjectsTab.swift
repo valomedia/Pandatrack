@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: ProjectsTab
 
+/// Browses the project hierarchy with detail navigation and a confirmation-scoped creation modal.
 struct ProjectsTab: View {
 
     // MARK: - Properties

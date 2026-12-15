@@ -9,6 +9,9 @@ import SwiftUI
 
 // MARK: DateIntervalArc
 
+/// Maps a time interval to a circular arc within a containing interval.
+///
+/// Leaves angular spacing between segments and omits very short arcs.
 struct DateIntervalArc: Shape {
 
     // MARK: - Static properties
@@ -18,6 +21,9 @@ struct DateIntervalArc: Shape {
     // MARK: - Life cycle methods
 
     /// Draw an arc from two intervals.
+    ///
+    /// The containing interval must have nonzero duration and start no later than the arc.
+    /// The path is inset by half the line width but is not itself stroked.
     ///
     /// - Parameters:
     ///     - arcInterval: The interval to draw the arc for.

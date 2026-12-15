@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: StringAttributeSingleDeclaration
 
+/// Defines a persisted single text attribute with an optional default string.
 @objc(StringAttributeSingleDeclaration)
 final class StringAttributeSingleDeclaration: BuiltinAttributeDeclaration {
 

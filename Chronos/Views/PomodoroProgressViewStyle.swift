@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: PomodoroProgressViewStyle
 
+/// Frames Pomodoro progress in a rounded track using contrasting theme colors on iOS 15 and later.
 struct PomodoroProgressViewStyle: ProgressViewStyle {
 
     // MARK: - Properties
 
+    /// Supplies the track's foreground color and the progress indicator's background color.
     let theme: Theme
 
     // MARK: - Methods

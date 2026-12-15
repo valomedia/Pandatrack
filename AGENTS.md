@@ -6,8 +6,13 @@
 - Source is Swift/SwiftUI with Core Data and a SwiftGen build phase.
 
 ## Commands
-- `./scripts/bootstrap.sh` - build SwiftGen with SwiftPM and resolve app packages on macOS with Xcode selected.
-  Rerun after dependency changes or deleting `Tools/.build`.
+- `./scripts/bootstrap.sh` - install documentation tooling/hooks, build SwiftGen with SwiftPM,
+  and resolve app packages on macOS with Xcode selected; requires Node >=22.18 with npm.
+  Rerun after dependency changes or deleting `Tools/.build` or `node_modules`.
+- `./scripts/docs-setup.sh && ./scripts/install-hooks.sh` - documentation-only setup on Linux/macOS.
+- `npm run docs` - validate Swift doc coverage and regenerate `docs/api`.
+- `npm run docs:check` - validate coverage and generated-page freshness without writes.
+- `npm test && npm run typecheck` - test and typecheck documentation tooling without Xcode.
 - `open Chronos.xcworkspace` - open the app in Xcode for local development.
 - `xcodebuild -workspace Chronos.xcworkspace -scheme Pandatrack -destination 'platform=iOS Simulator,name=<installed simulator>' build` - build the app on macOS with Xcode.
 - `xcodebuild -workspace Chronos.xcworkspace -scheme Pandatrack -destination 'platform=iOS Simulator,name=<installed simulator>' test` - run unit and UI tests on macOS with Xcode.
@@ -47,6 +52,25 @@
 - `*+Generated.swift` files are ignored by git;
   update SwiftGen inputs, templates, or config instead of hand-editing generated output.
 
+## API documentation
+- Edit Swift doc comments, not generated `docs/api/*.md` pages; start at `docs/api/index.md`.
+- Document internal/public/open handwritten declarations, including `private(set)` getters
+  and handwritten `*+CoreDataClass.swift` APIs.
+  Private/fileprivate scopes, generated sources, tests, previews, overrides,
+  and recognized protocol witnesses are excluded; protocol requirements still need comments.
+- `scripts/api-docs/` uses a pinned Tree-sitter Swift WASM parser without compiling the app.
+  Witness matching is syntax-based; coverage policy and limitations are in `README.md`.
+  Use `npm run --silent docs -- --inventory` to inspect inclusion/exclusion decisions.
+- Standalone commands read tracked working-tree sources; stage new files before generating.
+  The pre-commit hook generates from an isolated staged snapshot and stages only `docs/api`.
+  It preserves unstaged source/docs and blocks missing comments without network access.
+  Generated pages are staged despite ignore rules.
+  Path-limited commits (`git commit -- <paths>` or `--only`) are rejected;
+  stage the intended changes and commit without paths or `--only`.
+- Hook setup is per clone and refuses to replace active custom hooks.
+  Commit `package-lock.json`; rerun setup after dependency changes.
+  Grammar updates require changing both the version URL and SHA-256 in `grammar.ts`.
+
 ## Working rules
 - Follow the existing Swift style:
   file header comments, `// MARK:` sections, and small focused extensions or views.
@@ -58,6 +82,8 @@
   do not assume those code paths run in release or on device.
 
 ## Verification
+- For doc/tooling changes run `npm test`, `npm run typecheck`, and `npm run docs:check`.
+  These work on Linux and macOS without Xcode; CI runs them on both platforms.
 - Prefer an Xcode build or test run on macOS before reporting app changes.
 - If working in a non-macOS environment,
   document that Xcode verification was unavailable and at least inspect the relevant Swift/Xcode project diff.

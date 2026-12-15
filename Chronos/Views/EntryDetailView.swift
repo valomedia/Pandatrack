@@ -10,6 +10,7 @@ import CoreData
 
 // MARK: EntryDetailView
 
+/// Shows a completed entry with continuation, editing, and confirmed deletion actions.
 struct EntryDetailView: View {
 
     // MARK: - Static properties

@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: MissingFeatureView
 
+/// Displays an explanatory placeholder for an unfinished app destination.
 struct MissingFeatureView: View {
 
     // MARK: - Properties

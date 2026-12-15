@@ -10,12 +10,18 @@ import ObservedOptionalObject
 
 // MARK: PomodoroTimerView
 
+/// Displays Pomodoro progress and elapsed/remaining minutes, updating only while visible.
 struct PomodoroTimerView: View {
 
     // MARK: - Properties
 
+    /// The timer whose periodic display updates start on appearance and stop on disappearance.
+    ///
+    /// Disappearance does not pause elapsed wall-clock time.
+    /// A missing timer displays empty progress and is hidden from accessibility.
     @ObservedOptionalObject var pomodoroTimer: PomodoroTimer?
 
+    /// The color pair used to style the progress indicator.
     let theme: Theme
 
     var body: some View {

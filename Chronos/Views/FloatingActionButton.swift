@@ -9,10 +9,14 @@ import SwiftUI
 
 // MARK: FloatingActionButton
 
+/// Displays a padded circular accent-colored action button with the accessibility label “Add”.
 struct FloatingActionButton: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates an action button, defaulting to a plus icon and a no-op action.
+    ///
+    /// A custom image does not change the fixed accessibility label.
     init(image: Image? = nil, accessibilityIdentifier: String? = nil, action: (()->())? = nil) {
         self.image = image ?? Image(systemName: "plus")
         self.accessibilityIdentifier = accessibilityIdentifier
@@ -21,6 +25,7 @@ struct FloatingActionButton: View {
 
     // MARK: - Properties
 
+    /// The symbol or image displayed inside the circular button.
     let image: Image
 
     var body: some View {
@@ -44,6 +49,7 @@ struct FloatingActionButton: View {
 
     // MARK: - Methods
 
+    /// Runs when the button is activated.
     let action: ()->()
 
 }

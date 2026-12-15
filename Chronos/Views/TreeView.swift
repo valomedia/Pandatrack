@@ -10,10 +10,10 @@ import CoreData
 
 // MARK: TreeView
 
-/// Undocumented.
+/// Browses a Core Data tree as navigation destinations or selectable nodes.
 ///
-/// - Todo: Document.
-///
+/// Rows are sorted by name and searched case-insensitively by full path.
+/// A nonempty search traverses beyond the configured depth.
 struct TreeView<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Static properties
@@ -50,6 +50,10 @@ struct TreeView<Entity: NSManagedObject & Tree>: View {
         _searchBinding = search
     }
 
+    /// Creates a hierarchy whose rows navigate to destinations built from their nodes.
+    ///
+    /// A nil root starts at top-level nodes; nil depth traverses all levels.
+    /// Hidden nodes lose their own rows, but their descendants are still traversed.
     init<Content: View>(
             root: Entity? = nil,
             depth: Int? = nil,
@@ -58,6 +62,10 @@ struct TreeView<Entity: NSManagedObject & Tree>: View {
         self.init(entity: nil, root: root, depth: depth, hiddenEntities: hiddenEntities, content: content)
     }
 
+    /// Creates a hierarchy that updates the selection and dismisses after a short delay.
+    ///
+    /// At a nil root, a nonempty tree also offers a clear-selection action.
+    /// Nil depth traverses all levels; hidden nodes do not hide their descendants.
     init(entity: Binding<Entity?>, root: Entity? = nil, depth: Int? = nil, hiddenEntities: [Entity]? = nil) {
         self.init(
                 entity: entity,
@@ -78,12 +86,16 @@ struct TreeView<Entity: NSManagedObject & Tree>: View {
     var searchBinding: Binding<String> { _searchBinding ?? $searchState }
     private var _searchBinding: Binding<String>? = nil
 
+    /// The parent whose children begin this hierarchy, or nil for top-level nodes.
     let root: Entity?
 
+    /// Builds navigation destinations; nil switches rows into selection mode.
     let content: ((Entity) -> AnyView)?
 
+    /// The number of levels shown without searching; values at most one show immediate children only.
     let depth: Int
 
+    /// Nodes omitted from choice rows while still allowing traversal into their descendants.
     let hiddenEntities: [Entity]
 
     var body: some View {

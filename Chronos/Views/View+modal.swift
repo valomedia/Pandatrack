@@ -13,6 +13,10 @@ extension View {
 
     // MARK: + modal
 
+    /// Presents a sheet whose edits are confirmed with Done or discarded on dismissal.
+    ///
+    /// Requires a `ChronosEnvironment` environment object.
+    /// `onOpen` runs before editor content appears; `onClose` runs before cleanup on any dismissal.
     @ViewBuilder
     func modal<Content: View, S: StringProtocol>(
             _ title: S? = nil,

@@ -9,10 +9,18 @@ import CoreData
 
 // MARK: PersistenceController
 
+/// Owns the Core Data container for persistent storage or simulator sample data.
+///
 struct PersistenceController {
 
     // MARK: - Static properties
 
+    /// Shared sample-data store for debug simulator builds, or `nil` on other build targets.
+    ///
+    /// Uses `/dev/null` instead of the persistent store file.
+    /// Populates projects, tags, and completed entries in dependency order, then saves them.
+    /// Store-loading, sample-data, or save failures terminate the app.
+    ///
     static let preview: PersistenceController? = {
         #if DEBUG && targetEnvironment(simulator)
         let result = PersistenceController(inMemory: true)
@@ -34,6 +42,11 @@ struct PersistenceController {
         #endif
     }()
 
+    /// The persistent store during UI tests, otherwise the preview store when available.
+    ///
+    /// Outside debug simulator builds, falls back to the persistent store.
+    /// UI tests are identified by the `--ui-testing` launch argument.
+    ///
     static var shared: PersistenceController {
         isRunningUITests ? _shared : preview ?? _shared
     }
@@ -56,6 +69,8 @@ struct PersistenceController {
 
     // MARK: - Properties
 
+    /// The `Chronos` model container whose view context automatically merges parent changes.
+    ///
     let container: NSPersistentContainer
 
     private static var isRunningUITests: Bool {

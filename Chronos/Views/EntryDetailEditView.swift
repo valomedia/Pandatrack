@@ -9,6 +9,10 @@ import SwiftUI
 
 // MARK: EntryDetailEditView
 
+/// Edits an entry's name, start, project, and tags directly on the observed object.
+///
+/// Completed entries also expose end and duration controls.
+/// Saving or undoing changes is the presenting container's responsibility.
 struct EntryDetailEditView<EntryType: Entry>: View {
 
     // MARK: - Properties

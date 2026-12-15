@@ -10,17 +10,15 @@ import CoreData
 
 // MARK: ParentPicker
 
+/// Reparents a tree node using a hierarchical picker while preventing cycles.
+///
+/// Selecting a descendant detaches the intervening immediate child to the root
+/// before assigning the new parent; selecting the node itself is ignored.
 struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Life cycle methods
 
-    /// Undocumented.
-    ///
-    /// - Todo: Document
-    /// - Parameters:
-    ///     - entity:
-    ///     - content:
-    ///
+    /// Creates a parent picker for a node with a custom navigation-link label.
     init<Content: View>(entity: Entity, @ViewBuilder content: @escaping () -> Content) {
         self.entity = entity
         self.content = { AnyView(content()) }
@@ -28,10 +26,7 @@ struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Properties
 
-    /// Undocumented.
-    ///
-    /// - Todo: Document.
-    ///
+    /// The node whose parent is edited, hidden from its own picker choices.
     @ObservedObject var entity: Entity
 
     var body: some View {
@@ -66,10 +61,7 @@ struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Methods
 
-    /// Undocumented
-    ///
-    /// - Todo: Document
-    ///
+    /// Builds the label that opens the parent-selection screen.
     var content: () -> AnyView
 
 }

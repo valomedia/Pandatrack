@@ -11,10 +11,17 @@ import ObservedOptionalObject
 
 // MARK: AmountsChart
 
+/// Summarizes supplied entries as time-bucketed project bars and a shareable PDF report.
+///
+/// Entries must already be filtered to the desired interval and project.
 struct AmountsChart: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a chart with the given axis interval and optional parent project for grouping.
+    ///
+    /// Fetches immediate subprojects for report rows and colors;
+    /// it does not filter the supplied entries.
     init(entries: AnyRandomAccessCollection<CompletedEntry>, interval: DateInterval, project: Project? = nil) {
         _subProjects = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.name)],
@@ -35,7 +42,9 @@ struct AmountsChart: View {
     ///
     let entries: AnyRandomAccessCollection<CompletedEntry>
 
-    /// The Project the Chart is filtered by, if any.
+    /// The parent project used to derive series names and immediate-subproject colors.
+    ///
+    /// This provides grouping context, not an entry filter.
     ///
     @ObservedOptionalObject var project: Project?
 

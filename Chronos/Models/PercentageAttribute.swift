@@ -8,11 +8,15 @@ import Foundation
 
 // MARK: PercentageAttribute
 
+/// An immutable, identified integer percentage with plain and localized text representations.
 @objc(PercentageAttribute)
 class PercentageAttribute: NSObject, BuiltinAttribute {
 
+    /// Stable keyed-archive field names shared by encoding and decoding.
     enum Keys: String {
+        /// The UUID retained across archived and copied representations.
         case id
+        /// The integer percentage payload, without a percent sign.
         case percentage
     }
 
@@ -22,14 +26,19 @@ class PercentageAttribute: NSObject, BuiltinAttribute {
 
     // MARK: - Life cycle methods
 
+    /// Captures the mutable attribute's current percentage while preserving its identity.
     convenience init(from mutable: MutablePercentageAttribute) {
         self.init(mutable.percentage, id: mutable.id)
     }
 
+    /// Creates a zero-percent attribute with a new identity.
     convenience override init() {
         self.init(0)
     }
 
+    /// Stores an integer percentage unchanged, generating an identity unless one is supplied.
+    ///
+    /// Values are not clamped to the 0...100 range.
     required init(_ percentage: Int, id: UUID = UUID()) {
         self.percentage = percentage
         self.id = id
@@ -59,6 +68,7 @@ class PercentageAttribute: NSObject, BuiltinAttribute {
 
     let id: UUID
 
+    /// The integer displayed with a percent sign; this type does not enforce percentage bounds.
     let percentage: Int
 
     var value: Any {

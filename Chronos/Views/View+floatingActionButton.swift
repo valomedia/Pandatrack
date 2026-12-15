@@ -11,6 +11,9 @@ import SwiftUI
 
 extension View {
 
+    /// Overlays a circular action button at the view's bottom trailing corner.
+    ///
+    /// Defaults to a plus icon and a no-op action, with the accessibility label “Add”.
     func floatingActionButton(
             image: Image? = nil,
             accessibilityIdentifier: String? = nil,

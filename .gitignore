@@ -73,6 +73,9 @@ iOSInjectionProject/
 
 *+Generated.swift
 
+# Documentation tooling dependencies and verified Swift grammar cache
+/node_modules/
+
 #
 # Backup
 #

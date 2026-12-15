@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: NumberAttributeChoiceDeclaration
 
+/// Defines a persisted project attribute with a predefined list of numeric choices.
 @objc(NumberAttributeChoiceDeclaration)
 final class NumberAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

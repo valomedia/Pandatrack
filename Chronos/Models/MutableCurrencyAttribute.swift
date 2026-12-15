@@ -8,11 +8,13 @@ import Foundation
 
 // MARK: MutableCurrencyAttribute
 
+/// An editable monetary attribute that can produce immutable snapshots with the same identity.
 @objc(MutableCurrencyAttribute)
 class MutableCurrencyAttribute: NSObject, MutableBuiltinAttribute {
 
     // MARK: - Life cycle methods
 
+    /// Starts an editable copy with the immutable attribute's amount, currency code, and identity.
     convenience init(from immutable: CurrencyAttribute) {
         self.init(immutable.currency, id: immutable.id)
     }
@@ -21,6 +23,7 @@ class MutableCurrencyAttribute: NSObject, MutableBuiltinAttribute {
         self.init(from: CurrencyAttribute())
     }
 
+    /// Stores a monetary value and caller-supplied identity without conversion or validation.
     required init(_ currency: Currency, id: UUID) {
         self.currency = currency
         self.id = id
@@ -38,8 +41,10 @@ class MutableCurrencyAttribute: NSObject, MutableBuiltinAttribute {
 
     var id: UUID
 
+    /// The editable amount and currency code, replaced together as a value.
     var currency: Currency
 
+    /// The monetary payload as `Any`; assigning anything other than `Currency` traps.
     var value: Any {
         get {
             currency

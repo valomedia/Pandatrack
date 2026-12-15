@@ -1,0 +1,175 @@
+#!/bin/sh
+set -eu
+
+fail() {
+    printf 'API docs: %s\n' "$*" >&2
+    exit 1
+}
+
+root=$(git rev-parse --show-toplevel)
+git_dir=$(git rev-parse --absolute-git-dir)
+# Resolve a relative override before changing directories.
+# Git supplies an alternate index for commit -a (and path-limited commits).
+index=$(git rev-parse --path-format=absolute --git-path index)
+# Path-limited commits use next-index-<pid>.lock and a separate retained index.
+# Updating only the commit index would leave a staged documentation rollback.
+case "$index" in
+    "$git_dir"/next-index-*.lock)
+        fail 'Path-limited commits (--only, including implicit path arguments) are not supported; stage the intended changes and commit normally without paths or --only.'
+        ;;
+esac
+cd "$root"
+setup='Install Node >=22.18.0 and run ./scripts/docs-setup.sh, then retry the commit.'
+command -v node >/dev/null 2>&1 || fail "$setup"
+command -v npm >/dev/null 2>&1 || fail "$setup"
+node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 18) ? 0 : 1)' || fail "$setup"
+[ -f node_modules/web-tree-sitter/package.json ] &&
+    [ -r node_modules/.cache/swift-docs/tree-sitter-swift.wasm ] || fail "$setup"
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/pandatrack-docs.XXXXXX")
+locked=false
+published=false
+replacement=
+parent_created=false
+docs_moved=false
+docs_installed=false
+preserve_replacement=false
+
+# Compare a real or relocated documentation tree with the specified index.
+# Include ignored files in the untracked check.
+docs_clean() {
+    [ ! -L "$1/docs" ] && [ ! -L "$1/docs/api" ] &&
+        { [ ! -e "$1/docs" ] || [ -d "$1/docs" ]; } &&
+        { [ ! -e "$1/docs/api" ] || [ -d "$1/docs/api" ]; } &&
+        GIT_INDEX_FILE="$2" git --git-dir="$git_dir" --work-tree="$1" diff --quiet -- docs/api &&
+        [ -z "$(GIT_INDEX_FILE="$2" git --git-dir="$git_dir" --work-tree="$1" ls-files --others -- docs/api)" ]
+}
+
+restore_docs() {
+    # Never replace files another process created while the directory was moved.
+    if [ ! -e "$root/docs/api" ] && [ ! -L "$root/docs/api" ] &&
+        mv -- "$replacement/old/docs/api" "$root/docs/api"; then
+        docs_moved=false
+    else
+        preserve_replacement=true
+    fi
+}
+
+cleanup() {
+    status=$?
+    trap - 0
+    set +e
+    # Until the index is published, roll back any working-copy refresh.
+    if [ "$published" = false ]; then
+        if [ "$docs_installed" = true ]; then
+            # Inspect the moved tree before deleting it, not the live directory.
+            if mv -- "$root/docs/api" "$replacement/new/docs/api"; then
+                docs_clean "$replacement/new" "$work/index" || preserve_replacement=true
+            else
+                preserve_replacement=true
+            fi
+        fi
+        if [ "$docs_moved" = true ]; then restore_docs; fi
+    fi
+    # An editor holding an open file can still save into the moved backup.
+    if [ "$docs_moved" = true ]; then
+        docs_clean "$replacement/old" "$work/check-index" || preserve_replacement=true
+    fi
+    if [ "$preserve_replacement" = true ]; then
+        printf 'API docs: Concurrent documentation changes preserved in %s; inspect before removing it.\n' "$replacement" >&2
+    elif [ -n "$replacement" ]; then
+        rm -rf -- "$replacement"
+    fi
+    if [ "$parent_created" = true ] && [ "$published" = false ]; then rmdir -- "$root/docs"; fi
+    if [ "$locked" = true ]; then rm -f -- "$index.lock"; fi
+    rm -rf -- "$work"
+    exit "$status"
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+
+# Never refresh or write the live index while validating.
+# Keep its exact bytes for the concurrency check, including index flags.
+index_existed=false
+if [ -f "$index" ]; then
+    index_existed=true
+    cp -- "$index" "$work/original-index"
+    cp -- "$work/original-index" "$work/index"
+else
+    GIT_INDEX_FILE="$work/index" git read-tree --empty
+fi
+tree=$(GIT_INDEX_FILE="$work/index" git write-tree)
+snapshot="$work/tree"
+mkdir "$snapshot"
+# A tree-derived index omits intent-to-add and unstaged/untracked sources.
+GIT_INDEX_FILE="$work/snapshot-index" git read-tree "$tree"
+GIT_INDEX_FILE="$work/snapshot-index" git checkout-index --all --prefix="$snapshot/"
+# A staged symlink could otherwise read unstaged source or tooling outside the snapshot.
+[ -z "$(find "$snapshot" -type l -print)" ] || fail 'Staged symlinks are not supported by the API docs snapshot; use regular tracked files.'
+[ -f "$snapshot/scripts/api-docs/cli.ts" ] && [ -f "$snapshot/package.json" ] ||
+    fail 'Stage package.json and scripts/api-docs before committing Swift API changes.'
+[ ! -e "$snapshot/node_modules" ] && [ ! -L "$snapshot/node_modules" ] ||
+    fail 'node_modules must not be tracked; run ./scripts/docs-setup.sh for local dependencies.'
+ln -s "$root/node_modules" "$snapshot/node_modules"
+(
+    # The CLI uses Git to discover sources, so bind it to the disposable index
+    # and work tree, not to the committing process's Git environment.
+    unset $(git rev-parse --local-env-vars)
+    export GIT_DIR="$git_dir" GIT_WORK_TREE="$snapshot" GIT_INDEX_FILE="$work/snapshot-index"
+    # npm/Node may enable a compile cache; keep every temporary artifact local.
+    export TMPDIR="$work" NODE_COMPILE_CACHE="$work/node-compile-cache"
+    cd "$snapshot"
+    npm --offline --ignore-scripts run docs -- --out "$snapshot/docs/api"
+)
+
+# Prepare the complete replacement index, changing only generated pages.
+# Generated paths must not inherit flags that hide edits from diff/add.
+# Leave flags on all other paths (including intent-to-add entries) untouched.
+GIT_INDEX_FILE="$work/index" git ls-files -z -- docs/api > "$work/docs-paths"
+GIT_INDEX_FILE="$work/index" git update-index --no-assume-unchanged -z --stdin < "$work/docs-paths"
+GIT_INDEX_FILE="$work/index" git update-index --no-skip-worktree -z --stdin < "$work/docs-paths"
+cp -- "$work/index" "$work/check-index"
+GIT_INDEX_FILE="$work/index" git --git-dir="$git_dir" --work-tree="$snapshot" add --all --force -- docs/api
+
+# Hold Git's lock through comparison and publication to close the check/add race.
+if (set -C; : > "$index.lock") 2>/dev/null; then
+    locked=true
+else
+    fail 'The index is locked by another Git operation; retry the commit when it finishes.'
+fi
+if [ "$index_existed" = true ]; then
+    cmp -s "$work/original-index" "$index" || fail 'The index changed during generation; retry the commit.'
+else
+    [ ! -e "$index" ] || fail 'The index changed during generation; retry the commit.'
+fi
+cp -- "$work/index" "$index.lock"
+
+# Prepare on the same filesystem before checking for concurrent editor saves.
+if [ ! -L "$root/docs" ] && { [ ! -e "$root/docs" ] || [ -d "$root/docs" ]; }; then
+    if [ ! -d "$root/docs" ]; then
+        mkdir "$root/docs"
+        parent_created=true
+    fi
+    replacement=$(mktemp -d "$root/docs/.api-docs.XXXXXX")
+    mkdir -p "$replacement/new/docs" "$replacement/old/docs"
+    cp -R -- "$snapshot/docs/api" "$replacement/new/docs/api"
+    # Leave all working-copy docs alone if any are dirty, untracked, or ignored.
+    if docs_clean "$root" "$work/check-index"; then
+        if [ -d "$root/docs/api" ]; then
+            mv -- "$root/docs/api" "$replacement/old/docs/api"
+            docs_moved=true
+        fi
+        # Recheck the moved tree to catch saves between the first check and rename.
+        if [ "$docs_moved" = true ] && ! docs_clean "$replacement/old" "$work/check-index"; then
+            restore_docs
+        elif [ ! -e "$root/docs/api" ] && [ ! -L "$root/docs/api" ]; then
+            mv -- "$replacement/new/docs/api" "$root/docs/api"
+            docs_installed=true
+        else
+            preserve_replacement=true
+        fi
+    fi
+fi
+mv -- "$index.lock" "$index"
+published=true
+locked=false

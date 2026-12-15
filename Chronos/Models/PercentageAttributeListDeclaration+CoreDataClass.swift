@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PercentageAttributeListDeclaration
 
+/// Defines a persisted percentage-list attribute with an optional default list of integer percentages.
 @objc(PercentageAttributeListDeclaration)
 final class PercentageAttributeListDeclaration: BuiltinAttributeDeclaration {
 

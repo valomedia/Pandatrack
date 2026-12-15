@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: DateIntervalPicker
 
+/// Edits a date range using bounded date pickers, presets, and interval-shift buttons.
 struct DateIntervalPicker: View {
 
     private enum DateIntervalPresets: String, Identifiable, CustomStringConvertible, CaseIterable {
@@ -37,6 +38,7 @@ struct DateIntervalPicker: View {
 
     // MARK: - Properties
 
+    /// The range edited in place; arrow buttons shift its start by its duration plus one second.
     @Binding var selection: DateInterval
 
     var body: some View {

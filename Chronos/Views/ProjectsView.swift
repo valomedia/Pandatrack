@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: ProjectsView
 
+/// Renders project summaries in the supplied collection order without adding navigation or a list.
 struct ProjectsView: View {
 
     // MARK: - Properties

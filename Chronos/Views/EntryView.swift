@@ -10,6 +10,9 @@ import CoreData
 
 // MARK: EntryView
 
+/// Presents a completed entry's project, duration, and start time in a card with a continue action.
+///
+/// Continuing uses the `EntryTimer` environment object.
 struct EntryView: View {
 
     // MARK: - Static properties

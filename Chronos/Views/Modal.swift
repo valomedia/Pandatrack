@@ -9,10 +9,19 @@ import SwiftUI
 
 // MARK: Modal
 
+/// Wraps editable content in navigation with environment-managed confirmation and cancellation.
+///
+/// Begins a confirmation scope before showing content and confirms it on Done.
+/// Disappearance invokes the close callback before discarding unconfirmed changes.
 struct Modal<Content: View, S: StringProtocol>: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a modal with optional open/close callbacks and lazily displayed editor content.
+    ///
+    /// A missing or empty title displays “Untitled”.
+    /// `onOpen` runs inside the confirmation scope before content is shown;
+    /// `onClose` runs on disappearance whether the user confirmed or canceled.
     init(
             _ title: S? = nil,
             onOpen: (() -> Void)? = nil,

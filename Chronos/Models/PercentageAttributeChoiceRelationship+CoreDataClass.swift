@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PercentageAttributeChoiceRelationship
 
+/// Stores a project's selected percentage and links it to the corresponding choice definition.
 @objc(PercentageAttributeChoiceRelationship)
 final class PercentageAttributeChoiceRelationship: NSManagedObject, AttributeChoiceValueRelationship {
 

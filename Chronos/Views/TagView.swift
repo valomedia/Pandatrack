@@ -10,6 +10,7 @@ import ObservedOptionalObject
 
 // MARK: TagView
 
+/// Displays a tag's full path with a number symbol, or “No Tag” for a missing assignment.
 struct TagView: View {
 
     // MARK: - Properties

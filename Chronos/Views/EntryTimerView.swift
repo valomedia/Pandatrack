@@ -10,6 +10,9 @@ import CoreData
 
 // MARK: EntryTimerView
 
+/// Displays the shared running entry and start/stop control, hiding while the keyboard is visible.
+///
+/// Requires an `EntryTimer` environment object.
 struct EntryTimerView: View, KeyboardReadable {
 
     // MARK: - Static properties

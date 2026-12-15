@@ -10,15 +10,21 @@ import SwiftUI
 
 // MARK: ChronosApp
 
-/// Undocumented.
+/// The SwiftUI app entry point that exposes bundle metadata in Settings.
 ///
-/// - Todo: Document.
+/// Debug simulator builds select the preview wrapper around `ChronosView`;
+/// other builds select `ChronosView` directly.
+/// Shared persistence uses sample data on debug simulators unless `--ui-testing` selects the persistent store.
 ///
 @main
 struct ChronosApp: App {
 
     // MARK: - Life cycle methods
 
+    /// Loads optional debug injection support and copies bundle identity and version values into Settings.
+    ///
+    /// Requires the display name, identifier, short version, and build number to be strings in the app bundle.
+    ///
     init() {
         #if DEBUG
         var injectionBundlePath = "/Applications/InjectionIII.app/Contents/Resources"

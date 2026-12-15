@@ -10,14 +10,14 @@ import CoreData
 
 // MARK: ContentView
 
-/// Undocumented.
+/// Hosts the app with shared persistence, timer, undo, and error-presentation state.
 ///
-/// - Todo: Document.
-///
+/// Saves through the environment when the scene becomes inactive.
 struct ChronosView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates the root view and globally hides UIKit's tab bar for the custom tab bar.
     init() {
         UITabBar.appearance().isHidden = true
     }

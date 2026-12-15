@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: CurrencyAttributeListRelationship
 
+/// Stores a project's ordered monetary values and links them to their list definition.
 @objc(CurrencyAttributeListRelationship)
 final class CurrencyAttributeListRelationship: NSManagedObject, AttributeListValueRelationship {
 

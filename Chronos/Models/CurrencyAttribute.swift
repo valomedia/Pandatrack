@@ -8,11 +8,15 @@ import Foundation
 
 // MARK: CurrencyAttribute
 
+/// An immutable, identified monetary value used by project attributes.
 @objc(CurrencyAttribute)
 class CurrencyAttribute: NSObject, BuiltinAttribute {
 
+    /// Stable keyed-archive field names shared by encoding and decoding.
     enum Keys: String {
+        /// The UUID retained across archived and copied representations.
         case id
+        /// The monetary amount and its currency identifier.
         case currency
     }
 
@@ -22,14 +26,17 @@ class CurrencyAttribute: NSObject, BuiltinAttribute {
 
     // MARK: - Life cycle methods
 
+    /// Captures the mutable attribute's current monetary value while preserving its identity.
     convenience init(from mutable: MutableCurrencyAttribute) {
         self.init(mutable.currency, id: mutable.id)
     }
 
+    /// Creates a new identity with a zero amount in the locale's currency, or USD as a fallback.
     convenience override init() {
         self.init(Currency())
     }
 
+    /// Stores a monetary value unchanged, generating an identity unless one is supplied.
     required init(_ currency: Currency, id: UUID = UUID()) {
         self.currency = currency
         self.id = id
@@ -59,6 +66,7 @@ class CurrencyAttribute: NSObject, BuiltinAttribute {
 
     let id: UUID
 
+    /// The amount and currency code, preserved without conversion or locale-specific rounding.
     let currency: Currency
 
     var value: Any {

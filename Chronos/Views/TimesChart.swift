@@ -11,10 +11,16 @@ import ObservedOptionalObject
 
 // MARK: TimesChart
 
+/// Plots supplied entries by day and time of day, omitting entries that cross midnight.
+///
+/// Entries must already be filtered to the desired interval and project.
 struct TimesChart: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a time-of-day chart with an optional parent project for grouping and colors.
+    ///
+    /// Fetches immediate subprojects but does not filter the supplied entries.
     init(entries: AnyRandomAccessCollection<CompletedEntry>, interval: DateInterval, project: Project? = nil) {
         _subProjects = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.name)],
@@ -35,7 +41,9 @@ struct TimesChart: View {
     ///
     let interval: DateInterval
 
-    /// The Project the Chart is filtered by, if any.
+    /// The parent project used to derive series names and immediate-subproject colors.
+    ///
+    /// This provides grouping context, not an entry filter.
     ///
     @ObservedOptionalObject var project: Project?
 

@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: EntryProjectEditView
 
+/// Opens a hierarchical project picker from an entry's current project card.
 struct EntryProjectEditView: View {
 
     // MARK: - Properties
 
+    /// The entry's project assignment; `nil` represents no assigned project.
     @Binding var project: Project?
 
     var body: some View {

@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: NumberAttributeChoiceRelationship
 
+/// Stores a project's selected number and links it to the corresponding choice definition.
 @objc(NumberAttributeChoiceRelationship)
 final class NumberAttributeChoiceRelationship: NSManagedObject, AttributeChoiceValueRelationship {
 

@@ -9,10 +9,14 @@ import CoreData
 
 // MARK: ChronosEnvironment
 
+/// Coordinates undo groups, context saves, and shared presentation state for the app.
+///
 class ChronosEnvironment: ObservableObject {
 
     // MARK: - Static properties
 
+    /// Shared environment backed by sample data in debug simulator builds, or `nil` elsewhere.
+    ///
     static let preview: ChronosEnvironment? = {
         let moc = PersistenceController.preview?.container.viewContext
         let env = moc.map(ChronosEnvironment.init)
@@ -21,6 +25,10 @@ class ChronosEnvironment: ObservableObject {
 
     // MARK: - Life cycle methods
 
+    /// Creates an environment that saves the supplied context and observes its own undo manager.
+    ///
+    /// The caller must assign `undoManager` to the context to register Core Data changes with it.
+    ///
     init(_ moc: NSManagedObjectContext) {
         self.moc = moc
         NotificationCenter.default.addObserver(
@@ -45,10 +53,12 @@ class ChronosEnvironment: ObservableObject {
     @Published
     private(set) var undoManager = UndoManager()
 
-    /// Whether saving will currently await confirmation.
+    /// Whether an undo group is awaiting confirmation or discard.
     ///
     @Published private(set) var waitingForConfirmation = false
 
+    /// The error to present to the user, or `nil` when no error is being presented.
+    ///
     @Published var errorWrapper: ErrorWrapper?
 
     /// Whether there is anything to undo.
@@ -69,7 +79,8 @@ class ChronosEnvironment: ObservableObject {
 
     /// Save changes to the context.
     ///
-    /// This will save changes to the context and perform error-handling.
+    /// Schedules a save on the context's queue, even while waiting for confirmation.
+    /// A save failure terminates the app with `fatalError`.
     ///
     func save() {
         moc.perform { [weak self] in
@@ -83,7 +94,7 @@ class ChronosEnvironment: ObservableObject {
 
     /// Marks the start of a bunch of changes that'll either be accepted or discarded as a whole.
     ///
-    /// If waitingForConfirmation already, this will automatically confirmChanges() first.
+    /// If already waiting for confirmation, closes the previous group with `confirmChanges()` first.
     ///
     func waitForConfirmation() {
         if waitingForConfirmation { confirmChanges() }
@@ -91,9 +102,9 @@ class ChronosEnvironment: ObservableObject {
         undoManager.beginUndoGrouping()
     }
 
-    /// Save all changes made while waitingForConfirmation.
+    /// Accepts pending changes by closing their undo group without saving the context.
     ///
-    /// If not waitingForConfirmation, this is a no-op.
+    /// If not waiting for confirmation, this is a no-op.
     ///
     func confirmChanges() {
         guard waitingForConfirmation else { return }
@@ -101,9 +112,9 @@ class ChronosEnvironment: ObservableObject {
         undoManager.endUndoGrouping()
     }
 
-    /// Discard all changes made while waitingForConfirmation.
+    /// Closes and undoes the pending group of changes.
     ///
-    /// If not waitingForConfirmation, this is a no-op.
+    /// If not waiting for confirmation, this is a no-op.
     ///
     func discardChanges() {
         guard waitingForConfirmation else { return }
@@ -115,7 +126,8 @@ class ChronosEnvironment: ObservableObject {
     /// Undo the last operation.
     ///
     /// This performs the undo operations in the last top-level undo group (closing it automatically, if applicable)
-    /// and records the operations on the redo stack as a single group.  If there is nothing to undo, this is a no-op.
+    /// and records the operations on the redo stack as a single group.
+    /// If there is nothing to undo, this is a no-op.
     ///
     func undo() {
         undoManager.undo()

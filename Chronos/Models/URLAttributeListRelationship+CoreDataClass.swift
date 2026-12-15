@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: URLAttributeListRelationship
 
+/// Stores a project's ordered URL values and links them to their list definition.
 @objc(URLAttributeListRelationship)
 final class URLAttributeListRelationship: NSManagedObject, AttributeListValueRelationship {
 

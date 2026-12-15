@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: CurrencyAttributeChoiceDeclaration
 
+/// Defines a persisted project attribute with a predefined list of monetary choices.
 @objc(CurrencyAttributeChoiceDeclaration)
 final class CurrencyAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

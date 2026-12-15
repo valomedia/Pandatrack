@@ -9,14 +9,12 @@ import SwiftUI
 
 // MARK: NoContentView
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
+/// Displays a centered empty-state message with optional explanation and illustration.
 struct NoContentView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates an empty-state card using literal strings and an optional resizable illustration.
     init(title: String = "There is nothing here", headline: String, caption: String? = nil, image: Image? = nil) {
         self.title = title
         self.headline = headline
@@ -26,12 +24,16 @@ struct NoContentView: View {
 
     // MARK: - Properties
 
+    /// An optional illustration scaled to fit below the message.
     let image: Image?
 
+    /// The prominent title introducing the empty state.
     let title: String
 
+    /// The main explanation displayed immediately below the title.
     let headline: String
 
+    /// Optional supporting detail displayed in a smaller font.
     let caption: String?
 
     var body: some View {

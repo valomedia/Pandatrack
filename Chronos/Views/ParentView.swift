@@ -11,6 +11,7 @@ import ObservedOptionalObject
 
 // MARK: ParentView
 
+/// Shows a folder row for the supplied parent node, or “None” when no parent is assigned.
 struct ParentView<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Properties

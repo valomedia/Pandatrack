@@ -13,6 +13,17 @@ extension CompletedEntry {
 
     // MARK: + sampleData
 
+    /// Inserts eight sample entries for yesterday and the preceding day without saving the context.
+    ///
+    /// Create project and tag sample data first to populate the relationships matched by name.
+    /// Missing matches leave those relationships empty.
+    /// Dates use `Calendar.current` and assume the requested local times can be constructed.
+    /// Repeated calls insert additional entries.
+    ///
+    /// - Parameter context: The context receiving the sample entries and supplying projects and tags.
+    /// - Returns: The inserted completed entries.
+    /// - Throws: Errors fetching existing projects or tags.
+    ///
     @discardableResult
     @SetBuilder<CompletedEntry>
     static func sampleData(for context: NSManagedObjectContext) throws -> Set<CompletedEntry> {
@@ -93,6 +104,14 @@ extension Project {
 
     // MARK: + sampleData
 
+    /// Inserts a sample project hierarchy with business and private roots without saving the context.
+    ///
+    /// Includes themed client projects and named children used by the completed-entry samples.
+    /// Repeated calls insert another hierarchy rather than reusing existing projects.
+    ///
+    /// - Parameter context: The context receiving the sample projects.
+    /// - Returns: The two root projects; their descendants are also inserted in the context.
+    ///
     @discardableResult
     @SetBuilder<Project>
     static func sampleData(for context: NSManagedObjectContext) -> Set<Project> {
@@ -118,6 +137,13 @@ extension Tag {
 
     // MARK: + sampleData
 
+    /// Inserts sample tags with a secret-tag hierarchy and a client-work tag without saving the context.
+    ///
+    /// Repeated calls insert another hierarchy rather than reusing existing tags.
+    ///
+    /// - Parameter context: The context receiving the sample tags.
+    /// - Returns: The two root tags; the secret tag's children are also inserted in the context.
+    ///
     @discardableResult
     @SetBuilder<Tag>
     static func sampleData(for context: NSManagedObjectContext) -> Set<Tag> {

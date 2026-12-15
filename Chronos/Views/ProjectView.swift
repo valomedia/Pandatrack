@@ -10,10 +10,14 @@ import ObservedOptionalObject
 
 // MARK: ProjectView
 
+/// Displays an optional project's path or its name, parent, and explicit theme.
 struct ProjectView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a project summary, showing only its path when compact.
+    ///
+    /// A missing project displays “No Project”.
     init(project: Project?, compact: Bool = false) {
         _project = ObservedOptionalObject(wrappedValue: project)
         self.compact = compact

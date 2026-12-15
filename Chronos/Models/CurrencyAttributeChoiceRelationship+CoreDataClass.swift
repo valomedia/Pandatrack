@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: CurrencyAttributeChoiceRelationship
 
+/// Stores a project's selected monetary value and links it to the corresponding choice definition.
 @objc(CurrencyAttributeChoiceRelationship)
 final class CurrencyAttributeChoiceRelationship: NSManagedObject, AttributeChoiceValueRelationship {
 

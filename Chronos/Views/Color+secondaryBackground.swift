@@ -13,7 +13,7 @@ extension Color {
 
     // MARK: + secondaryBackground
 
-    /// The color for text secondaryBackgrounds that contain primary content.
+    /// UIKit's adaptive secondary background color for content layered over the main surface.
     ///
     static var secondaryBackground: Color {
         Color(UIColor.secondarySystemBackground)

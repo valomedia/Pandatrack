@@ -11,6 +11,7 @@ import ObservedOptionalObject
 
 // MARK: DayView
 
+/// Displays a day's tracked time as circular segments and project-grouped entry links.
 struct DayView: View {
 
     // MARK: - Static properties
@@ -32,6 +33,9 @@ struct DayView: View {
 
     // MARK: - Life cycle methods
 
+    /// Fetches entries strictly inside an explicit interval, or starting after today's start.
+    ///
+    /// Passing `nil` uses today's interval for the ring but adds no upper fetch bound.
     init(interval day: DateInterval? = nil) {
         self.day = day ?? DateInterval.today
 

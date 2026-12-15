@@ -9,10 +9,14 @@ import SwiftUI
 
 // MARK: ProjectDetailView
 
+/// Edits a project's name, parent, and theme alongside subprojects and directly assigned entries.
 struct ProjectDetailView: View {
 
     // MARK: - Life cycle methods
 
+    /// Observes a project and fetches its directly assigned completed entries, newest first.
+    ///
+    /// Entries belonging to descendant projects are not included in this fetch.
     init(project: Project) {
         self._entries = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.start, order: .reverse)],

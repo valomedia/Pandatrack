@@ -15,6 +15,8 @@ class EntryTimer: ObservableObject {
 
     // MARK: - Static properties
 
+    /// Shared entry timer backed by sample data in debug simulator builds, or `nil` elsewhere.
+    ///
     static let preview: EntryTimer? = {
         let moc = PersistenceController.preview?.container.viewContext
         let entryTimer = moc.map(EntryTimer.init)
@@ -23,6 +25,13 @@ class EntryTimer: ObservableObject {
 
     // MARK: - Life cycle methods
 
+    /// Creates a stopped display timer and reconciles running entries in the supplied context.
+    ///
+    /// Converts all but the entry with the latest start date to completed entries,
+    /// then tracks the first entry in ascending start-date order.
+    /// A failed fetch leaves the timer without a tracked entry.
+    /// Does not save the context or start periodic updates.
+    ///
     init(_ moc: NSManagedObjectContext) {
         self.moc = moc
         reset()
@@ -65,12 +74,10 @@ class EntryTimer: ObservableObject {
     ///
     @Published var timeElapsedAccessibilityLabel = ""
 
-    /// Whether the Timer is currently running.
+    /// Whether periodic display updates are stopped.
     ///
-    /// This will reflect whether the timer is currently active. This only shows whether the EntryTimer is currently
-    /// updating its fields and notifying subscribers once per second. It has nothing to do with the state of the
-    /// actual Entry. In order to figure out whether the EntryTimer is currently tracking an Entry, check whether
-    /// `runningEntry` is set.
+    /// When `false`, the timer requests updates at 60 Hz independently of whether an entry is running.
+    /// Check `runningEntry` to determine whether an entry is being tracked.
     ///
     @Published var timerStopped = true
 
@@ -91,18 +98,15 @@ class EntryTimer: ObservableObject {
 
     // MARK: - Methods
 
-    /// Start a given Entry.
+    /// Completes any tracked entry and starts tracking the supplied running entry.
     ///
-    /// This will stop the current Entry if one is running, removing it from the context if it was unnamed and start
-    /// tracking the given Entry. Undo management will be temporarily paused while creating the Entry, to make sure no
-    /// undo operation is created, since undoing changes is not supposed to mess with the running Entry. For this
-    /// reason the Entry is passed as an autoclosure. It is imperative that the Entry only be created upon evaluation
-    /// of the closure!
+    /// Evaluates `entry` with context undo registration disabled.
+    /// Create the entry inside the autoclosure so its insertion is not undoable.
+    /// If the closure returns `nil`, creates a blank running entry instead.
+    /// Updates the displayed time immediately but does not start periodic updates or save the context.
     ///
-    /// - Parameters:
-    ///     - context: The NSManagedObjectContext (used for undo-management).
-    ///     - entry: A closure that will create the Entry to track.
-    /// - Returns: The new Entry
+    /// - Parameter entry: An expression supplying a running entry in this timer's context.
+    /// - Returns: The running entry now being tracked.
     ///
     @discardableResult func track(_ entry: @autoclosure () -> RunningEntry?) -> RunningEntry {
         reset()
@@ -113,17 +117,16 @@ class EntryTimer: ObservableObject {
         return newEntry
     }
 
-    /// Start a new Entry.
+    /// Completes any tracked entry and creates a new running entry with the supplied details.
     ///
-    /// This will stop the current Entry if one is running, create a new entry with the given information and start
-    /// tracking.
+    /// Does not save the context or start periodic display updates.
     ///
     /// - Parameters:
-    ///     - name:
-    ///     - start:
-    ///     - project:
-    ///     - tags:
-    /// - Returns: The new Entry
+    ///     - name: The entry name, or `nil` for an empty name.
+    ///     - start: The start date, or `nil` for the current time.
+    ///     - project: The associated project, or `nil` for no project.
+    ///     - tags: The associated tags, or `nil` for no tags.
+    /// - Returns: The newly tracked running entry.
     ///
     @discardableResult func track(
             name: String? = nil,
@@ -134,24 +137,24 @@ class EntryTimer: ObservableObject {
         track(RunningEntry(moc, name: name, start: start, project: project, tags: tags))
     }
 
-    /// Continue a given Entry.
+    /// Starts a new entry now using a completed entry's name, project, and tags.
     ///
-    /// This will stop the current Entry if one is running, create a new entry with the given information and start
-    /// tracking.
+    /// Completes any currently tracked entry and leaves the supplied completed entry unchanged.
+    /// Does not save the context or start periodic display updates.
     ///
-    /// - Parameters:
-    ///     - entry: The Entry to continue
-    /// - Returns: The new Entry
+    /// - Parameter entry: The completed entry whose details should be copied.
+    /// - Returns: The newly tracked running entry.
     ///
     @discardableResult func track(continueFrom entry: CompletedEntry) -> RunningEntry {
         track(RunningEntry(moc, continueFrom: entry))
     }
 
-    /// Reset this EntryTimer.
+    /// Completes the tracked entry, removes its running record, and resets the display to zero.
     ///
-    /// This will stop the Entry and reset the clock to zero for the next entry.
+    /// Running-record deletion bypasses undo registration, but completed-entry creation does not.
+    /// Clears the associated pomodoro timer without stopping periodic display updates or saving the context.
     ///
-    /// - Returns: The stopped entry, if any.
+    /// - Returns: The completed entry, or `nil` if no entry was being tracked.
     ///
     @discardableResult func reset() -> CompletedEntry? {
         defer {
@@ -177,10 +180,9 @@ class EntryTimer: ObservableObject {
         _ = runningEntry == nil ? track() : reset()
     }
 
-    /// Either start of stop the timer if needed.
+    /// Starts or stops periodic display updates to match the requested stopped state.
     ///
-    /// This is a convenience function for automatically calling `startTimer()`, or `stopTimer()` given a boolean
-    /// value.
+    /// Calls `startTimer()` or `stopTimer()` without changing the tracked entry.
     ///
     /// - Parameters:
     ///     - timerShouldBeStopped: If `true`, the Timer is stopped if running. Otherwise, it is started if stopped.
@@ -189,10 +191,10 @@ class EntryTimer: ObservableObject {
         timerShouldBeStopped ? stopTimer() : startTimer()
     }
 
-    /// Start counting seconds.
+    /// Starts periodic display updates on the current run loop unless they are already active.
     ///
-    /// This will start the timer, notifying every observer once a second. This has nothing to do with whether the
-    /// Entry itself is running or not.
+    /// Requests updates at 60 Hz, although elapsed values are expressed in whole seconds.
+    /// Does not start an entry; updates only refresh the display when `runningEntry` is set.
     ///
     func startTimer() {
         guard timerStopped else { return }
@@ -208,8 +210,8 @@ class EntryTimer: ObservableObject {
 
     /// Stop counting seconds.
     ///
-    /// This can be used to stop the Timer again, to prevent pointless churn when the Timer isn't visible anywhere on
-    /// screen.
+    /// Stops display updates to avoid churn while the timer is not visible.
+    /// Does not complete or clear the tracked entry.
     ///
     func stopTimer() {
         timer?.invalidate()

@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: ReportsTab
 
+/// Selects a reporting range and shows a day summary or multi-day report for that range.
 struct ReportsTab: View {
 
     // MARK: - Properties

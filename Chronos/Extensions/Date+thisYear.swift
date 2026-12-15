@@ -11,6 +11,8 @@ extension Date {
 
     // MARK: + thisYear
 
+    /// An alias for `startOfThisYear`, the current year's start in `Calendar.current`.
+    ///
     static var thisYear: Date {
         .startOfThisYear
     }

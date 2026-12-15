@@ -9,14 +9,12 @@ import SwiftUI
 
 // MARK: Wrapper
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
+/// Wraps view-builder content in a concrete view without adding layout or styling.
 struct Wrapper<Content: View>: View {
 
     // MARK: - Life cycle methods
 
+    /// Stores a view builder to evaluate whenever the wrapper's body is rendered.
     init(@ViewBuilder content: @escaping () -> Content) {
         self.content = content
     }
@@ -29,6 +27,7 @@ struct Wrapper<Content: View>: View {
 
     // MARK: - Methods
 
+    /// Builds the wrapped view hierarchy without additional containers.
     var content: () -> Content
 
 }

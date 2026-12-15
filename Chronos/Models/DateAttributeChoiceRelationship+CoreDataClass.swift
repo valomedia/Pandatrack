@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: DateAttributeChoiceRelationship
 
+/// Stores a project's selected date attribute and links it to the corresponding choice definition.
 @objc(DateAttributeChoiceRelationship)
 final class DateAttributeChoiceRelationship: NSManagedObject, AttributeChoiceValueRelationship {
 

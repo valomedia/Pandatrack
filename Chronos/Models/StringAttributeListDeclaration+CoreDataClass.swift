@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: StringAttributeListDeclaration
 
+/// Defines a persisted text-list attribute with an optional default list of strings.
 @objc(StringAttributeListDeclaration)
 final class StringAttributeListDeclaration: BuiltinAttributeDeclaration {
 

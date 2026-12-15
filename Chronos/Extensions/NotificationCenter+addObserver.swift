@@ -14,14 +14,15 @@ extension NotificationCenter {
 
     /// Adds entries to the notification center for multiple names.
     ///
-    /// This will call addObserver(formane:object:queue:using:) for each provided NSNotification.Name
+    /// Calls `addObserver(forName:object:queue:using:)` once per name, without deduplicating names.
+    /// Retain the returned tokens and remove each observer when it is no longer needed.
     ///
     /// - Parameters:
     ///     - names: The names of the notifications to register for delivery to the observer block.
-    ///     - obj: The object that sends notifications to the observer block.
-    ///     - queue: The operation queue where the block runs.
+    ///     - obj: The notification sender to match, or `nil` to accept any sender.
+    ///     - queue: The delivery queue, or `nil` to run synchronously on the posting thread.
     ///     - block: The block that executes when receiving a notification.
-    /// - Returns: Opaque objects to act as the observers.
+    /// - Returns: Observer tokens in the same order as `names`, or an empty array for no names.
     ///
     @discardableResult
     func addObserver(

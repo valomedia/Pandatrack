@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: TabBar
 
+/// Shows all tab cases in order, highlighting the selection and hiding during keyboard input.
 struct TabBar<Tab: TabBarTab>: View, KeyboardReadable {
 
     // MARK: - Properties
 
+    /// The active destination, updated when the user taps a tab.
     @Binding var selection: Tab
 
     var body: some View {

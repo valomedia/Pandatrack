@@ -9,10 +9,14 @@ import SwiftUI
 
 // MARK: TagDetailView
 
+/// Edits a tag's name and parent alongside subtags, tagged entries, and confirmed deletion.
 struct TagDetailView: View {
 
     // MARK: - Life cycle methods
 
+    /// Observes a tag and fetches completed entries carrying that exact tag, newest first.
+    ///
+    /// Entries tagged only with descendants are not included in this fetch.
     init(tag: Tag) {
         self._entries = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.start, order: .reverse)],

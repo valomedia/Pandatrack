@@ -8,11 +8,15 @@ import Foundation
 
 // MARK: NumberAttribute
 
+/// An immutable, identified floating-point value with locale-aware display formatting.
 @objc(NumberAttribute)
 class NumberAttribute: NSObject, BuiltinAttribute {
 
+    /// Stable keyed-archive field names shared by encoding and decoding.
     enum Keys: String {
+        /// The UUID retained across archived and copied representations.
         case id
+        /// The stored floating-point payload, before display formatting.
         case number
     }
 
@@ -22,14 +26,17 @@ class NumberAttribute: NSObject, BuiltinAttribute {
 
     // MARK: - Life cycle methods
 
+    /// Captures the mutable attribute's current number while preserving its identity.
     convenience init(from mutable: MutableNumberAttribute) {
         self.init(mutable.number, id: mutable.id)
     }
 
+    /// Creates a zero-valued number attribute with a new identity.
     convenience override init() {
         self.init(0)
     }
 
+    /// Stores a number without rounding or validation, generating an identity by default.
     required init(_ number: Double, id: UUID = UUID()) {
         self.number = number
         self.id = id
@@ -59,6 +66,7 @@ class NumberAttribute: NSObject, BuiltinAttribute {
 
     let id: UUID
 
+    /// The unrounded floating-point payload used by plain and localized descriptions.
     let number: Double
 
     var value: Any {

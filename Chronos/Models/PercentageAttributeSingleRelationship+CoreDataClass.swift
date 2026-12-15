@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PercentageAttributeSingleRelationship
 
+/// Stores one percentage value for a project and links it to its single-value definition.
 @objc(PercentageAttributeSingleRelationship)
 final class PercentageAttributeSingleRelationship: NSManagedObject, AttributeSingleValueRelationship {
 

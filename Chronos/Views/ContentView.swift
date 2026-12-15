@@ -10,12 +10,20 @@ import CoreData
 
 // MARK: ContentView
 
+/// Hosts the main tabs, shared timer controls, and undo, sharing, and settings actions.
+///
+/// Requires `ChronosEnvironment` and `EntryTimer` environment objects.
 struct ContentView: View {
 
+    /// Destinations available in the app's custom tab bar.
     enum Tab: String, TabBarTab {
+        /// Tracked entries and entry creation.
         case entries
+        /// The project hierarchy.
         case projects
+        /// The tag hierarchy.
         case tags
+        /// Time summaries for a selected reporting interval.
         case reports
 
         var image: Image {

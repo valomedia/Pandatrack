@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: ThemePickerView
 
+/// Presents theme swatches in a navigation-link picker, mapping the “None” choice to nil.
 struct ThemePicker: View {
 
     // - Properties
 
+    /// The assigned theme; `nil` means no explicit theme rather than `Theme.none`.
     @Binding var selection: Theme?
 
     var body: some View {

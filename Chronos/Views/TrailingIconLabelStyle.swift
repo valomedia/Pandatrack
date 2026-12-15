@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: TrailingIconLabelStyle
 
+/// Places a label's icon in a ten-point-wide column after its title.
 struct TrailingIconLabelStyle: LabelStyle {
 
     // MARK: Methods
@@ -29,6 +30,7 @@ extension LabelStyle where Self == TrailingIconLabelStyle {
 
     // MARK: + TrailingIconLabelStyle
 
+    /// A label style that aligns trailing icons in a fixed-width column.
     static var trailingIcon: Self { Self() }
 
 }

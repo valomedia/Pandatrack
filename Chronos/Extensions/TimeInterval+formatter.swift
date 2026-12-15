@@ -12,6 +12,10 @@ extension TimeInterval {
 
     // MARK: + formatter
 
+    /// Shared duration formatter using full unit names and only hours and minutes.
+    ///
+    /// Reconfiguring this instance changes formatting for every caller.
+    ///
     static let formatter: DateComponentsFormatter = {
         let formatter = DateComponentsFormatter()
         formatter.allowedUnits = [.hour, .minute]

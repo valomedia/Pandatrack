@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: URLAttributeSingleRelationship
 
+/// Stores one URL value for a project and links it to its single-value definition.
 @objc(URLAttributeSingleRelationship)
 final class URLAttributeSingleRelationship: NSManagedObject, AttributeSingleValueRelationship {
 

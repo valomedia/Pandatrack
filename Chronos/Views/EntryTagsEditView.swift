@@ -9,6 +9,10 @@ import SwiftUI
 
 // MARK: EntryTagsEditView
 
+/// Edits an entry's tags with path suggestions and creation of missing tags.
+///
+/// A nonempty draft is added when the input row disappears.
+/// Deleting a row deletes the tag object from the context, not just its entry association.
 struct EntryTagsEditView: View {
 
     // MARK: - Properties

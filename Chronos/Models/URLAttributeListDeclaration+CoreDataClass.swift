@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: URLAttributeListDeclaration
 
+/// Defines a persisted URL-list attribute with an optional default list of URLs.
 @objc(URLAttributeListDeclaration)
 final class URLAttributeListDeclaration: BuiltinAttributeDeclaration {
 

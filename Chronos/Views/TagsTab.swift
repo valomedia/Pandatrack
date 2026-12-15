@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: TagsTab
 
+/// Browses the tag hierarchy with detail navigation and a confirmation-scoped creation modal.
 struct TagsTab: View {
 
     // MARK: - Properties

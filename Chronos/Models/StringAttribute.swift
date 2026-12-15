@@ -8,11 +8,15 @@ import Foundation
 
 // MARK: StringAttribute
 
+/// An immutable, identified text value whose display representations preserve the original text.
 @objc(StringAttribute)
 class StringAttribute: NSObject, BuiltinAttribute {
 
+    /// Stable keyed-archive field names shared by encoding and decoding.
     enum Keys: String {
+        /// The UUID retained across archived and copied representations.
         case id
+        /// The original text, without localization or normalization.
         case string
     }
 
@@ -22,14 +26,17 @@ class StringAttribute: NSObject, BuiltinAttribute {
 
     // MARK: - Life cycle methods
 
+    /// Captures the mutable attribute's current text while preserving its identity.
     convenience init(from mutable: MutableStringAttribute) {
         self.init(mutable.string, id: mutable.id)
     }
 
+    /// Creates an empty text attribute with a new identity.
     convenience override init() {
         self.init("")
     }
 
+    /// Stores text verbatim, generating an identity unless one is supplied.
     required init(_ string: String, id: UUID = UUID()) {
         self.string = string
         self.id = id
@@ -59,6 +66,7 @@ class StringAttribute: NSObject, BuiltinAttribute {
 
     let id: UUID
 
+    /// The original text used unchanged for plain, localized, and accessibility descriptions.
     let string: String
 
     var value: Any {

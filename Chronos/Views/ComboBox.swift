@@ -9,11 +9,21 @@ import SwiftUI
 
 // MARK: ComboBox
 
+/// Combines editable text with a popup of identifiable, equatable suggestions.
+///
+/// Text changes query the suggestion source; the popup appears only for a nonempty
+/// result whose count does not exceed `maxItems`, rather than truncating larger results.
+/// Choosing a row writes `selection` and closes the popup.
+/// Separate selection bindings do not automatically copy a chosen value into `text`.
 struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: View>: View
         where CollectionType.Element: Identifiable & Equatable {
 
     // MARK: - Life cycle methods
 
+    /// Creates a query-driven picker with a separate selection binding and custom row and field-label builders.
+    ///
+    /// `items` supplies matching elements for the current text; no additional filtering is applied.
+    /// `prompt` is optional styled text and a nil `maxItems` permits at most twelve results.
     init(
             text: Binding<String>,
             selection: Binding<CollectionType.Element?>,
@@ -31,6 +41,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         self.label = label
     }
 
+    /// Creates a string-array picker with custom row and field-label builders and an optional Text prompt.
+    ///
+    /// Suggestions use case-sensitive prefix matching.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<CollectionType.Element?>? = nil,
@@ -56,6 +70,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a query-driven picker with a localized prompt and custom row and field-label builders.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init(
             text: Binding<String>,
             selection: Binding<CollectionType.Element?>,
@@ -74,6 +91,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates a prefix-filtered string-array picker with a localized prompt and custom row and label builders.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<CollectionType.Element?>? = nil,
@@ -93,6 +113,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates a query-driven picker with a nonlocalized prompt and custom row and field-label builders.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init<S: StringProtocol>(
             text: Binding<String>,
             selection: Binding<CollectionType.Element?>,
@@ -111,6 +134,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates a prefix-filtered string-array picker with a nonlocalized prompt and custom row and label builders.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             text: Binding<String>,
             selection: Binding<CollectionType.Element?>? = nil,
@@ -130,6 +156,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates a query-driven picker with a localized field title, optional Text prompt, and custom suggestion rows.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -150,6 +179,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a prefix-filtered string-array picker with a localized title, optional Text prompt, and custom rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -170,6 +202,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a query-driven picker with localized title and prompt text and custom suggestion rows.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -190,6 +225,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a prefix-filtered string-array picker with localized title and prompt text and custom rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -210,6 +248,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a query-driven picker with a localized title, nonlocalized prompt, and custom suggestion rows.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init<S: StringProtocol>(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -230,6 +271,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a prefix-filtered string-array picker with a localized title, nonlocalized prompt, and custom rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -250,6 +294,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a query-driven picker with a nonlocalized title, optional Text prompt, and custom suggestion rows.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -270,6 +317,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a prefix-filtered string-array picker with a nonlocalized title, optional Text prompt, and custom rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -290,6 +340,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a query-driven picker with a nonlocalized title, localized prompt, and custom suggestion rows.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -310,6 +363,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a prefix-filtered string-array picker with a nonlocalized title, localized prompt, and custom rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -330,6 +386,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a query-driven picker with nonlocalized title and prompt strings and custom suggestion rows.
+    ///
+    /// The source supplies matching elements; choosing one updates only the separate selection binding.
     init<S1: StringProtocol, S2: StringProtocol>(
             _ title: S1,
             text: Binding<String>,
@@ -350,6 +409,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates a prefix-filtered string-array picker with nonlocalized title and prompt strings and custom rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S1: StringProtocol, S2: StringProtocol>(
             _ title: S1,
             text: Binding<String>,
@@ -370,6 +432,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied string suggestions with custom rows and field label and an optional Text prompt.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -389,6 +455,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates builder-supplied string suggestions with custom rows and field label and a localized prompt.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -408,6 +478,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates builder-supplied string suggestions with custom rows and field label and a nonlocalized prompt.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -427,6 +501,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 label: label)
     }
 
+    /// Creates builder-supplied string suggestions with a localized title, optional Text prompt, and custom rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -446,6 +524,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 content: content)
     }
 
+    /// Creates builder-supplied string suggestions with localized title and prompt text and custom rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -465,6 +547,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 content: content)
     }
 
+    /// Creates builder-supplied string suggestions with a localized title, nonlocalized prompt, and custom rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -484,6 +570,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 content: content)
     }
 
+    /// Creates builder-supplied string suggestions with a nonlocalized title, optional Text prompt, and custom rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -503,6 +593,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 content: content)
     }
 
+    /// Creates builder-supplied string suggestions with a nonlocalized title, localized prompt, and custom rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -522,6 +616,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 content: content)
     }
 
+    /// Creates builder-supplied string suggestions with nonlocalized title and prompt strings and custom rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S1: StringProtocol, S2: StringProtocol>(
             _ title: S1,
             text: Binding<String>,
@@ -541,6 +639,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
                 content: content)
     }
 
+    /// Creates query-driven string suggestions with arrow-labeled rows, a custom field label, and optional Text prompt.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -561,6 +663,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with arrow-labeled rows, a custom field label, and optional Text prompt.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -581,6 +686,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with arrow-labeled rows, a custom field label, and localized prompt.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -601,6 +710,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with arrow-labeled rows, a custom field label, and localized prompt.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -621,6 +733,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with arrow-labeled rows, a custom field label, and nonlocalized prompt.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -641,6 +757,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with arrow-labeled rows, a custom field label, and nonlocalized prompt.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S1: StringProtocol>(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -661,6 +780,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with a localized title, optional Text prompt, and arrow-labeled rows.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -680,6 +803,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with a localized title, optional Text prompt, and arrow-labeled rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -699,6 +825,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with localized title and prompt text and arrow-labeled rows.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -718,6 +848,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with localized title and prompt text and arrow-labeled rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -737,6 +870,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with a localized title, nonlocalized prompt, and arrow-labeled rows.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -756,6 +893,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with a localized title, nonlocalized prompt, and arrow-labeled rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -775,6 +915,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with a nonlocalized title, optional Text prompt, and arrow-labeled rows.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -794,6 +938,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with a nonlocalized title, optional Text prompt, and arrow-labeled rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -813,6 +960,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with a nonlocalized title, localized prompt, and arrow-labeled rows.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -832,6 +983,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with a nonlocalized title, localized prompt, and arrow-labeled rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -851,6 +1005,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates query-driven string suggestions with nonlocalized title and prompt strings and arrow-labeled rows.
+    ///
+    /// The source supplies matches without further filtering.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S1: StringProtocol, S2: StringProtocol>(
             _ title: S1,
             text: Binding<String>,
@@ -870,6 +1028,9 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates prefix-filtered string-array suggestions with nonlocalized title and prompt strings and arrow-labeled rows.
+    ///
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S1: StringProtocol, S2: StringProtocol>(
             _ title: S1,
             text: Binding<String>,
@@ -889,6 +1050,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with arrow-labeled rows, a custom field label, and optional Text prompt.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -909,6 +1074,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with arrow-labeled rows, a custom field label, and localized prompt.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -929,6 +1098,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with arrow-labeled rows, a custom field label, and nonlocalized prompt.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             text: Binding<String>,
             selection: Binding<String?>? = nil,
@@ -949,6 +1122,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with a localized title, optional Text prompt, and arrow-labeled rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -968,6 +1145,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with localized title and prompt text and arrow-labeled rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -987,6 +1168,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with a localized title, nonlocalized prompt, and arrow-labeled rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: LocalizedStringKey,
             text: Binding<String>,
@@ -1006,6 +1191,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with a nonlocalized title, optional Text prompt, and arrow-labeled rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -1025,6 +1214,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with a nonlocalized title, localized prompt, and arrow-labeled rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S: StringProtocol>(
             _ title: S,
             text: Binding<String>,
@@ -1044,6 +1237,10 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
         }
     }
 
+    /// Creates builder-supplied strings with nonlocalized title and prompt strings and arrow-labeled rows.
+    ///
+    /// Evaluates the array builder at initialization, then filters by case-sensitive prefix.
+    /// Omitting `selection` writes chosen strings directly into `text`.
     init<S1: StringProtocol, S2: StringProtocol>(
             _ title: S1,
             text: Binding<String>,
@@ -1065,12 +1262,18 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
 
     // MARK: - Properties
 
+    /// The editable query that triggers suggestion lookup when it changes.
     @Binding var text: String
 
+    /// Receives a tapped suggestion; typing alone does not clear a separate selection binding.
     @Binding var selection: CollectionType.Element?
 
+    /// Optional placeholder text displayed by the empty text field.
     let prompt: Text?
 
+    /// The largest result count allowed to open the popup, defaulting to twelve.
+    ///
+    /// Larger result sets are hidden in full, not truncated.
     let maxItems: Int
 
     var body: some View {
@@ -1113,10 +1316,13 @@ struct ComboBox<CollectionType: RandomAccessCollection, Content: View, Title: Vi
 
     // MARK: - Methods
 
+    /// Supplies suggestions for a query; custom providers are responsible for filtering and ordering.
     let items: (String) -> CollectionType
 
+    /// Builds a suggestion row whose tap selects the associated element.
     let content: (CollectionType.Element) -> Content
 
+    /// Builds the text field's label, independently of its placeholder prompt.
     let label: () -> Title
 
 }

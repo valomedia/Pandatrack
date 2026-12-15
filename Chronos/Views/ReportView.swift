@@ -10,10 +10,18 @@ import ObservedOptionalObject
 
 // MARK: ReportView
 
+/// Reports completed time with project/tag path-prefix filters and links to matching entries.
+///
+/// Includes a time-of-day chart for intervals of at most eight calendar days.
+/// Project filtering force-unwraps each evaluated entry's project,
+/// so entries without a project cannot safely be evaluated with that filter active.
 struct ReportView: View {
 
     // MARK: - Life cycle methods
 
+    /// Fetches completed entries whose start is strictly between the interval's endpoints.
+    ///
+    /// Entry ends are not constrained or clipped to the reporting interval.
     init(interval: DateInterval) {
         _entries = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.start)],
@@ -27,6 +35,7 @@ struct ReportView: View {
 
     // MARK: - Properties
 
+    /// The reporting bounds used by the entry fetch and chart axes.
     let interval: DateInterval
 
     var body: some View {

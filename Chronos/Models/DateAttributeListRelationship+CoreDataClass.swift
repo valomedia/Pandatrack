@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: DateAttributeListRelationship
 
+/// Stores a project's ordered date attributes and links them to their list definition.
 @objc(DateAttributeListRelationship)
 final class DateAttributeListRelationship: NSManagedObject, AttributeListValueRelationship {
 
