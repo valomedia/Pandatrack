@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: DateAttributeListDeclaration
 
+/// Defines a named date-list attribute for projects, with an optional default list.
 @objc(DateAttributeListDeclaration)
 final class DateAttributeListDeclaration: BuiltinAttributeDeclaration {
 

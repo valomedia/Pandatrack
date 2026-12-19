@@ -10,17 +10,16 @@ import CoreData
 
 // MARK: ParentPicker
 
+/// Changes an entity's parent while preventing self-parenting and repairing descendant cycles.
 struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Life cycle methods
 
-    /// Undocumented.
+    /// Creates a parent picker whose navigation label is supplied by the caller.
     ///
-    /// - Todo: Document
     /// - Parameters:
-    ///     - entity:
-    ///     - content:
-    ///
+    ///   - entity: The entity whose parent will change; it is hidden from the selection rows.
+    ///   - content: Builds the label shown before navigating to the hierarchy.
     init<Content: View>(entity: Entity, @ViewBuilder content: @escaping () -> Content) {
         self.entity = entity
         self.content = { AnyView(content()) }
@@ -28,10 +27,7 @@ struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Properties
 
-    /// Undocumented.
-    ///
-    /// - Todo: Document.
-    ///
+    /// The entity whose parent relationship is edited by the picker.
     @ObservedObject var entity: Entity
 
     var body: some View {
@@ -66,10 +62,7 @@ struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Methods
 
-    /// Undocumented
-    ///
-    /// - Todo: Document
-    ///
+    /// Builds the label for the parent-selection navigation link.
     var content: () -> AnyView
 
 }
@@ -77,10 +70,6 @@ struct ParentPicker<Entity: NSManagedObject & Tree>: View {
 
 // MARK: ParentPicker_Previews
 
-/// Undocumented.
-///
-/// - Todo: Document
-///
 class ParentPicker_Previews: PreviewProvider {
 
     // MARK: - Static properties

@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: CurrencyAttributeSingleDeclaration
 
+/// Defines a named single-value monetary attribute for projects, with an optional default value.
 @objc(CurrencyAttributeSingleDeclaration)
 final class CurrencyAttributeSingleDeclaration: BuiltinAttributeDeclaration {
 

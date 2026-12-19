@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: NumberAttributeSingleDeclaration
 
+/// Defines a named single-number attribute for projects, with an optional default value.
 @objc(NumberAttributeSingleDeclaration)
 final class NumberAttributeSingleDeclaration: BuiltinAttributeDeclaration {
 

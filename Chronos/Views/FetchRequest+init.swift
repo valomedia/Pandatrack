@@ -12,6 +12,11 @@ import CoreData
 
 extension FetchRequest where Result: NSManagedObject {
 
+    /// Creates a managed-object fetch without sort descriptors.
+    ///
+    /// - Parameters:
+    ///   - predicate: An optional filter; `nil` fetches all matching entity instances.
+    ///   - animation: The animation used when fetched results change.
     public init(predicate: NSPredicate? = nil, animation: Animation? = nil) {
         self.init(sortDescriptors: [], predicate: predicate, animation: animation)
     }

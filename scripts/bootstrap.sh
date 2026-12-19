@@ -16,3 +16,5 @@ swift build --package-path Tools --configuration release --product swiftgen
 xcodebuild -resolvePackageDependencies \
   -workspace Chronos.xcworkspace \
   -scheme Pandatrack
+
+git config core.hooksPath .githooks

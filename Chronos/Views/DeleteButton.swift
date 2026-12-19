@@ -9,10 +9,18 @@ import SwiftUI
 
 // MARK: DeleteButton
 
+/// Presents a destructive action only after the user confirms it in a dialog.
 struct DeleteButton: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a deletion control with localized button and confirmation text.
+    ///
+    /// - Parameters:
+    ///   - buttonText: The label for both the initial button and the destructive confirmation.
+    ///   - confirmationQuestion: The visible title of the confirmation dialog.
+    ///   - supplementalMessage: Optional detail shown below the confirmation title.
+    ///   - action: Runs only when the destructive confirmation is selected.
     init(
             buttonText: LocalizedStringKey,
             confirmationQuestion: LocalizedStringKey,
@@ -26,10 +34,13 @@ struct DeleteButton: View {
 
     // MARK: - Properties
 
+    /// The localized label shared by the initial and confirmation buttons.
     let buttonText: LocalizedStringKey
 
+    /// The localized question displayed as the confirmation dialog's title.
     let confirmationQuestion: LocalizedStringKey
 
+    /// Optional localized explanation displayed in the confirmation dialog.
     let supplementalMessage: LocalizedStringKey?
 
     var body: some View {
@@ -54,6 +65,7 @@ struct DeleteButton: View {
 
     // MARK: - Methods
 
+    /// Performs the destructive operation after confirmation.
     var action: () -> Void
 
 }

@@ -9,15 +9,22 @@ import CoreData
 
 // MARK: CompletedEntry
 
+/// A persisted time entry with an explicit start and end.
 @objc(CompletedEntry)
 class CompletedEntry: Entry {
 
     // MARK: - Static properties
 
+    /// The preferred entry length in seconds, captured when this static value is initialized.
     static let defaultDuration: TimeInterval = Double(Settings.entryDurationPreference * 60)
 
     // MARK: - Life cycle methods
 
+    /// Inserts a completed entry with optional name, bounds, project, and tags without saving.
+    ///
+    /// A missing name becomes empty; a missing start is now minus `defaultDuration`,
+    /// and a missing end is now.
+    /// Start and end defaults are chosen independently of any supplied bound.
     convenience init(
             _ context: NSManagedObjectContext,
             name: String? = nil,
@@ -35,6 +42,7 @@ class CompletedEntry: Entry {
         if let tags = tags { self.tags = tags }
     }
 
+    /// Inserts a completed entry using the interval's bounds and optional descriptive metadata.
     convenience init(
             _ context: NSManagedObjectContext,
             name: String? = nil,
@@ -45,6 +53,9 @@ class CompletedEntry: Entry {
         self.init(context, name: name, start: interval.start, end: interval.end, project: project, tags: tags)
     }
 
+    /// Inserts a completed copy of a running entry, ending now and retaining its metadata.
+    ///
+    /// The running entry is neither deleted nor otherwise modified.
     convenience init(_ context: NSManagedObjectContext, from entry: RunningEntry) {
         self.init(context, name: entry.name, start: entry.start, project: entry.project, tags: entry.tags)
     }
@@ -55,6 +66,7 @@ class CompletedEntry: Entry {
 
     // MARK: - Properties
 
+    /// The interval between stored bounds; assigning it replaces both start and end.
     public override var interval: DateInterval {
         get {
             DateInterval(start: start, end: end)
@@ -65,6 +77,7 @@ class CompletedEntry: Entry {
         }
     }
 
+    /// The stored interval's length in seconds; assigning it moves the end while keeping the start.
     public override var duration: TimeInterval {
         get { interval.duration }
         set { interval.duration = newValue }

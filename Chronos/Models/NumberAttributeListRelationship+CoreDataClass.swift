@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: NumberAttributeListRelationship
 
+/// Stores a project's list of numeric values and links it to its attribute declaration.
 @objc(NumberAttributeListRelationship)
 final class NumberAttributeListRelationship: NSManagedObject, AttributeListValueRelationship {
 

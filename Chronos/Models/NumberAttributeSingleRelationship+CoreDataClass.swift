@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: NumberAttributeSingleRelationship
 
+/// Stores one numeric value for a project and links it to its attribute declaration.
 @objc(NumberAttributeSingleRelationship)
 final class NumberAttributeSingleRelationship: NSManagedObject, AttributeSingleValueRelationship {
 

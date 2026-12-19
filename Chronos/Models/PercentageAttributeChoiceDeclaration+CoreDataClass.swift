@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PercentageAttributeChoiceDeclaration
 
+/// Defines a named project attribute with selectable integer percentages.
 @objc(PercentageAttributeChoiceDeclaration)
 final class PercentageAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

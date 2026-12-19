@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: TabBar
 
+/// Displays selectable tab icons and titles, hiding the bar while the keyboard is visible.
 struct TabBar<Tab: TabBarTab>: View, KeyboardReadable {
 
     // MARK: - Properties
 
+    /// The active tab, updated when the user taps a tab item.
     @Binding var selection: Tab
 
     var body: some View {

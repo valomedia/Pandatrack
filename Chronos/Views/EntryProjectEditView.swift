@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: EntryProjectEditView
 
+/// Selects or clears an entry's project through the project hierarchy.
 struct EntryProjectEditView: View {
 
     // MARK: - Properties
 
+    /// The entry's selected project, or `nil` when no project is assigned.
     @Binding var project: Project?
 
     var body: some View {

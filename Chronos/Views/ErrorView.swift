@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: ErrorView
 
+/// Presents an error description and recovery guidance in a dismissible sheet.
 struct ErrorView: View {
 
     // MARK: - Properties
 
+    /// The error and guidance shown to the user.
     let errorWrapper: ErrorWrapper
 
     var body: some View {

@@ -10,15 +10,15 @@ import SwiftUI
 
 // MARK: ChronosApp
 
-/// Undocumented.
+/// Configures app metadata and presents the Chronos window scene.
 ///
-/// - Todo: Document.
-///
+/// Debug simulator builds display the preview scene; other builds display `ChronosView`.
 @main
 struct ChronosApp: App {
 
     // MARK: - Life cycle methods
 
+    /// Copies bundle metadata into settings and attempts to load InjectionIII in debug builds.
     init() {
         #if DEBUG
         var injectionBundlePath = "/Applications/InjectionIII.app/Contents/Resources"

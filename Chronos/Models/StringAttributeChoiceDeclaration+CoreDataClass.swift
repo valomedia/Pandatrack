@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: StringAttributeChoiceDeclaration
 
+/// Defines a named project attribute with selectable text values.
 @objc(StringAttributeChoiceDeclaration)
 final class StringAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

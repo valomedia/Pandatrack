@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: ThemeView
 
+/// Displays a named theme swatch, using an outlined swatch for the no-theme option.
 struct ThemeView: View {
 
     // MARK: - Properties
 
+    /// Supplies the swatch's name and foreground/background colors.
     let theme: Theme
 
     var body: some View {

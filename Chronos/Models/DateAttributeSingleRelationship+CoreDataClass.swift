@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: DateAttributeSingleRelationship
 
+/// Stores one date attribute for a project and links it to its attribute declaration.
 @objc(DateAttributeSingleRelationship)
 final class DateAttributeSingleRelationship: NSManagedObject, AttributeSingleValueRelationship {
 

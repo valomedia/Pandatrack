@@ -10,12 +10,18 @@ import CoreData
 
 // MARK: ContentView
 
+/// Coordinates the main tabs, entry timer, editing sheets, and shared toolbar actions.
 struct ContentView: View {
 
+    /// The app's primary destinations in custom tab-bar order.
     enum Tab: String, TabBarTab {
+        /// Tracked entries and the action for creating a completed entry.
         case entries
+        /// The project hierarchy and project editing screens.
         case projects
+        /// The tag hierarchy and tag editing screens.
         case tags
+        /// Date-based summaries and charts of tracked time.
         case reports
 
         var image: Image {
@@ -115,18 +121,10 @@ struct ContentView: View {
 
 // MARK: ContentView_Previews
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
 class ContentView_Previews: PreviewProvider {
 
     // MARK: - Static properties
 
-    /// Undocumented.
-    ///
-    /// - Todo: Document.
-    ///
     static var previews: some View {
         ContentView()
                 .environment(\.managedObjectContext, moc)

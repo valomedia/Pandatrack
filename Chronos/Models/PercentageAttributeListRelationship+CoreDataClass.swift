@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PercentageAttributeListRelationship
 
+/// Stores a project's list of percentages and links it to its attribute declaration.
 @objc(PercentageAttributeListRelationship)
 final class PercentageAttributeListRelationship: NSManagedObject, AttributeListValueRelationship {
 

@@ -9,11 +9,16 @@ import CoreData
 
 // MARK: Tag
 
+/// A hierarchical label for grouping time entries under slash-separated paths.
 @objc(Tag)
 final class Tag: NSManagedObject, Tree {
 
     // MARK: - Life cycle methods
 
+    /// Inserts a tag with optional completed entries, parent, and builder-supplied children.
+    ///
+    /// A missing name becomes empty.
+    /// The children builder is evaluated once, and the context is not saved.
     convenience init(
             _ moc: NSManagedObjectContext,
             name: String? = nil,
@@ -36,6 +41,7 @@ final class Tag: NSManagedObject, Tree {
         }
     }
 
+    /// Inserts a named tree node with optional parent and children and no explicit entry assignments.
     convenience init(
             _ moc: NSManagedObjectContext,
             name: String,

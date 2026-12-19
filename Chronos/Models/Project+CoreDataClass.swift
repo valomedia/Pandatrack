@@ -10,11 +10,16 @@ import OrderedCollections
 
 // MARK: Project
 
+/// A hierarchical container for time entries and attribute values with optional theme inheritance.
 @objc(Project)
 final class Project: NSManagedObject, Tree {
 
     // MARK: - Life cycle methods
 
+    /// Inserts a project with optional theme, completed entries, parent, and builder-supplied children.
+    ///
+    /// A missing name becomes empty; a `nil` theme allows inheritance from an ancestor.
+    /// The children builder is evaluated once, and the context is not saved.
     convenience init(
             _ moc: NSManagedObjectContext,
             name: String? = nil,
@@ -39,6 +44,7 @@ final class Project: NSManagedObject, Tree {
         }
     }
 
+    /// Inserts a named tree node with optional parent and children, without an explicit theme or entries.
     convenience init(
             _ moc: NSManagedObjectContext,
             name: String,
@@ -53,6 +59,10 @@ final class Project: NSManagedObject, Tree {
 
     // MARK: - Methods
 
+    /// Returns this project's theme or the nearest ancestor's theme, or `nil` if none is set.
+    ///
+    /// An explicit `Theme.none` stops inheritance just like any other theme.
+    /// The parent chain must be acyclic.
     func resolveTheme() -> Theme? {
         theme ?? parent?.resolveTheme()
     }

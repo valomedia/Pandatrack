@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: ThemePickerView
 
+/// Selects a theme from navigation-linked swatches, including an option to clear the theme.
 struct ThemePicker: View {
 
     // - Properties
 
+    /// The selected theme; choosing the `Theme.none` row writes `nil`.
     @Binding var selection: Theme?
 
     var body: some View {

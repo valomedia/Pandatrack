@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: DateAttributeSingleDeclaration
 
+/// Defines a named single-date attribute for projects, with an optional default value.
 @objc(DateAttributeSingleDeclaration)
 final class DateAttributeSingleDeclaration: BuiltinAttributeDeclaration {
 

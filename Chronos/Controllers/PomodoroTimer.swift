@@ -8,16 +8,18 @@ import Foundation
 
 // MARK: PomodoroTimer
 
+/// Publishes progress through repeating Pomodoro intervals measured from a fixed start date.
 class PomodoroTimer: ObservableObject {
 
     // MARK: - Life cycle methods
 
-    /// Initialize a PomodoroTimer with a TimeInterval.
+    /// Creates a stopped progress timer for repeating intervals of the specified length.
     ///
-    /// - Note: Use `startTimer()` to the start the Timer.
+    /// Call `startTimer()` to begin refreshing progress from the original start date.
     /// - Parameters:
-    ///     - startDate: A start Date for the timer. Defaults to now.
-    ///     - timeInterval: A TimeInterval for the length of each pomodoro, defaults to 25 minutes.
+    ///   - startDate: The start of the first interval; defaults to now.
+    ///   - timeInterval: Each interval's duration in seconds, truncated to whole seconds; defaults to 25 minutes.
+    /// - Precondition: `timeInterval` must yield a positive integer number of seconds.
     ///
     init(startDate: Date = Date(), timeInterval: TimeInterval = TimeInterval(25 * 60)) {
         self.startDate = startDate
@@ -48,7 +50,7 @@ class PomodoroTimer: ObservableObject {
     ///
     @Published var secondsElapsed: Int
 
-    /// The number of seconds in the corrent pomodoro that are still remaining.
+    /// The number of seconds in the current pomodoro that are still remaining.
     ///
     @Published var secondsRemaining: Int
 
@@ -70,11 +72,10 @@ class PomodoroTimer: ObservableObject {
 
     // MARK: - Methods
 
-    /// Start the Timer.
+    /// Starts refreshing progress at a scheduled interval of 1/60 second unless already active.
     ///
-    /// This with start the Timer, notifying every observer once a second. This is unrelated the the progress of the
-    /// actual pomodoro. Rather if the Timer is stopped and later restarted, it will just skip ahead to the correct
-    /// time in the pomodoro, to give the impression that the pomodoro has always been running.
+    /// Progress is calculated from `startDate` and wraps after each Pomodoro interval.
+    /// Restarting catches up to the current time rather than resuming paused progress.
     ///
     func startTimer() {
         if timerStopped {
@@ -88,10 +89,9 @@ class PomodoroTimer: ObservableObject {
         }
     }
 
-    /// Stop the Timer.
+    /// Stops refreshing published progress without pausing the underlying Pomodoro intervals.
     ///
-    /// This will stop the Timer. It will not stop the actual pomodoro. This method is only used to prevent pointless
-    /// churn when the pomodoro isn't actually visible on screen.
+    /// Use this to avoid updates while the timer is not visible.
     ///
     func stopTimer() {
         timer?.invalidate()

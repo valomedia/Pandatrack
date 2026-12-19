@@ -13,7 +13,7 @@ extension Color {
 
     // MARK: + primaryBackground
 
-    /// The color for text primaryBackgrounds that contain primary content.
+    /// The adaptive system background color for primary content.
     ///
     static var primaryBackground: Color {
         Color(UIColor.systemBackground)

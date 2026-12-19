@@ -6,13 +6,15 @@
 - Source is Swift/SwiftUI with Core Data and a SwiftGen build phase.
 
 ## Commands
-- `./scripts/bootstrap.sh` - build SwiftGen with SwiftPM and resolve app packages on macOS with Xcode selected.
+- `./scripts/bootstrap.sh` - build SwiftGen with SwiftPM, resolve app packages, and install `.githooks` on macOS with Xcode selected.
   Rerun after dependency changes or deleting `Tools/.build`.
 - `open Chronos.xcworkspace` - open the app in Xcode for local development.
 - `xcodebuild -workspace Chronos.xcworkspace -scheme Pandatrack -destination 'platform=iOS Simulator,name=<installed simulator>' build` - build the app on macOS with Xcode.
 - `xcodebuild -workspace Chronos.xcworkspace -scheme Pandatrack -destination 'platform=iOS Simulator,name=<installed simulator>' test` - run unit and UI tests on macOS with Xcode.
 - `./scripts/lint.sh` - run Xcode static analysis after bootstrap.
 - `SRCROOT="$PWD" Chronos/swiftgen.sh` - regenerate SwiftGen outputs after bootstrap.
+- `./scripts/docs.sh` - build Debug iOS Simulator symbol graphs, enforce doc comments, and generate `docs/api` Markdown using Swift-DocC.
+  Requires Xcode with Swift 6.3+ and Python 3.9+; no running simulator is needed.
 
 ## Structure
 - `Chronos/ChronosApp.swift` - SwiftUI app entry point.
@@ -46,6 +48,17 @@
   `Chronos/Models/Strings+Generated.swift`.
 - `*+Generated.swift` files are ignored by git;
   update SwiftGen inputs, templates, or config instead of hand-editing generated output.
+
+## API documentation
+- The pre-commit hook regenerates and stages `docs/api` from the staged source snapshot.
+  Edit Swift doc comments, not generated Markdown.
+- Document internal/public/open handwritten declarations, including custom extension members.
+  Generated files, tests, previews/sample support, private scopes, and inherited implementations are excluded.
+  Handwritten `*+CoreDataClass.swift` files are included.
+- Coverage follows the active Debug iOS Simulator configuration.
+  Extension containers themselves do not need comments.
+- Keep the hook aligned with connect-four's snapshot-generation pattern;
+  do not add documentation-generation tests or extra hook safety machinery.
 
 ## Working rules
 - Follow the existing Swift style:

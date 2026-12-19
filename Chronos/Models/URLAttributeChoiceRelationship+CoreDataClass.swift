@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: URLAttributeChoiceRelationship
 
+/// Stores a project's selected URL and links it to its choice declaration.
 @objc(URLAttributeChoiceRelationship)
 final class URLAttributeChoiceRelationship: NSManagedObject, AttributeChoiceValueRelationship {
 

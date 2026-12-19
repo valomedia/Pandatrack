@@ -9,14 +9,14 @@ import SwiftUI
 
 // MARK: NoContentView
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
+/// Displays an explanatory card for empty states, errors, and unavailable content.
 struct NoContentView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a message card with a title, headline, and optional supporting text and image.
+    ///
+    /// String values are displayed as provided, without localization-key lookup.
     init(title: String = "There is nothing here", headline: String, caption: String? = nil, image: Image? = nil) {
         self.title = title
         self.headline = headline
@@ -26,12 +26,16 @@ struct NoContentView: View {
 
     // MARK: - Properties
 
+    /// Optional illustration scaled to fit below the message.
     let image: Image?
 
+    /// The prominent title at the top of the card.
     let title: String
 
+    /// The main explanation displayed beneath the title.
     let headline: String
 
+    /// Optional supporting text displayed beneath the headline.
     let caption: String?
 
     var body: some View {

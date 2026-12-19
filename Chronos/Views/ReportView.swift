@@ -10,10 +10,14 @@ import ObservedOptionalObject
 
 // MARK: ReportView
 
+/// Reports tracked time for a date range with project/tag filters and access to matching entries.
 struct ReportView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a report for entries whose start dates fall strictly inside the interval.
+    ///
+    /// Entries are fetched in start-date order and can be narrowed by project or tag in the view.
     init(interval: DateInterval) {
         _entries = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.start)],
@@ -27,6 +31,7 @@ struct ReportView: View {
 
     // MARK: - Properties
 
+    /// The date range used to fetch entries and set the charts' horizontal bounds.
     let interval: DateInterval
 
     var body: some View {

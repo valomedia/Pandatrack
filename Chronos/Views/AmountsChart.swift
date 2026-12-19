@@ -11,10 +11,18 @@ import ObservedOptionalObject
 
 // MARK: AmountsChart
 
+/// Charts tracked hours by calendar period and project, with a shareable PDF report.
 struct AmountsChart: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a chart for the supplied entries and date range.
+    ///
+    /// - Parameters:
+    ///   - entries: Entries to aggregate; callers are responsible for filtering them.
+    ///   - interval: The horizontal date range and basis for choosing calendar buckets.
+    ///   - project: The parent project used to group entries by subproject and choose colors.
+    ///     Pass `nil` to group by top-level projects.
     init(entries: AnyRandomAccessCollection<CompletedEntry>, interval: DateInterval, project: Project? = nil) {
         _subProjects = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.name)],
@@ -35,7 +43,7 @@ struct AmountsChart: View {
     ///
     let entries: AnyRandomAccessCollection<CompletedEntry>
 
-    /// The Project the Chart is filtered by, if any.
+    /// The parent project used for grouping and colors, without filtering the supplied entries.
     ///
     @ObservedOptionalObject var project: Project?
 

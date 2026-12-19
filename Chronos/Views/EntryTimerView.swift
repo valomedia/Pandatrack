@@ -10,6 +10,7 @@ import CoreData
 
 // MARK: EntryTimerView
 
+/// Shows the current entry timer and start/stop control while the keyboard is hidden.
 struct EntryTimerView: View, KeyboardReadable {
 
     // MARK: - Static properties

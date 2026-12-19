@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: StringAttributeListRelationship
 
+/// Stores a project's list of text values and links it to its attribute declaration.
 @objc(StringAttributeListRelationship)
 final class StringAttributeListRelationship: NSManagedObject, AttributeListValueRelationship {
 

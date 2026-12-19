@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: URLAttributeSingleDeclaration
 
+/// Defines a named single-URL attribute for projects, with an optional default value.
 @objc(URLAttributeSingleDeclaration)
 final class URLAttributeSingleDeclaration: BuiltinAttributeDeclaration {
 

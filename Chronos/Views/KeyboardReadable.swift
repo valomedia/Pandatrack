@@ -10,14 +10,12 @@ import UIKit
 
 // MARK: KeyboardReadable
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
+/// Provides a publisher of keyboard visibility changes for views that react to keyboard presentation.
 protocol KeyboardReadable {
 
     // MARK: - Properties
 
+    /// Emits `true` when the keyboard will show and `false` when it will hide.
     var keyboardPublisher: AnyPublisher<Bool, Never> { get }
 
 }
@@ -26,6 +24,7 @@ protocol KeyboardReadable {
 
 extension KeyboardReadable {
 
+    /// Merges keyboard show/hide notifications without emitting an initial visibility value.
     var keyboardPublisher: AnyPublisher<Bool, Never> {
         Publishers
                 .Merge(

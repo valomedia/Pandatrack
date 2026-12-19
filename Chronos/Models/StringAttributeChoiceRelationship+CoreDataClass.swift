@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: StringAttributeChoiceRelationship
 
+/// Stores a project's selected text value and links it to its choice declaration.
 @objc(StringAttributeChoiceRelationship)
 final class StringAttributeChoiceRelationship: NSManagedObject, AttributeChoiceValueRelationship {
 

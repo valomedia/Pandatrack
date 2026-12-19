@@ -9,10 +9,21 @@ import SwiftUI
 
 // MARK: Modal
 
+/// Hosts an editing transaction with Cancel and Done controls using the shared environment.
 struct Modal<Content: View, S: StringProtocol>: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates an editing modal whose changes require explicit confirmation.
+    ///
+    /// - Parameters:
+    ///   - title: The navigation title; an absent or empty title displays "Untitled".
+    ///   - onOpen: Runs after confirmation tracking starts and before content is shown.
+    ///   - onClose: Runs on disappearance before unconfirmed changes are discarded.
+    ///   - content: Builds the editor once the modal has opened.
+    ///
+    /// The presenting hierarchy must supply a `ChronosEnvironment`.
+    /// Done confirms changes; Cancel or dismissal leaves them unconfirmed for discarding.
     init(
             _ title: S? = nil,
             onOpen: (() -> Void)? = nil,

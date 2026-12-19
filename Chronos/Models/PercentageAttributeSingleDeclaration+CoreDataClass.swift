@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PercentageAttributeSingleDeclaration
 
+/// Defines a named single-percentage attribute for projects, with an optional default value.
 @objc(PercentageAttributeSingleDeclaration)
 final class PercentageAttributeSingleDeclaration: BuiltinAttributeDeclaration {
 

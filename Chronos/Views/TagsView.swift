@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: TagsView
 
+/// Displays tag path labels in the order supplied by the collection.
 struct TagsView: View {
 
     // MARK: - Properties

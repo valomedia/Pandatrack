@@ -10,8 +10,10 @@ import Foundation
 
 // MARK: + CustomStringConvertible
 
+/// Supplies nonlocalized English display names for calendar components.
 extension Calendar.Component: @retroactive CustomStringConvertible {
 
+    /// The component's English name, or "Component" for an unrecognized case.
     public var description: String {
         switch self {
 

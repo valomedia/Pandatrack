@@ -10,14 +10,12 @@ import CoreData
 
 // MARK: ContentView
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
+/// Hosts the app's tabs, shared Core Data context, timer, and error presentation.
 struct ChronosView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates the root view and hides the system tab bar in favor of the custom tab bar.
     init() {
         UITabBar.appearance().isHidden = true
     }

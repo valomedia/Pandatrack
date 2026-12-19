@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: DateIntervalArc
 
+/// Maps an interval onto a circular timeline with a small gap between neighboring arcs.
 struct DateIntervalArc: Shape {
 
     // MARK: - Static properties

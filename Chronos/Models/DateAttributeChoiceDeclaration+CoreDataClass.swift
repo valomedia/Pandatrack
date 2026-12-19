@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: DateAttributeChoiceDeclaration
 
+/// Defines a named project attribute with selectable date values and time-display preferences.
 @objc(DateAttributeChoiceDeclaration)
 final class DateAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

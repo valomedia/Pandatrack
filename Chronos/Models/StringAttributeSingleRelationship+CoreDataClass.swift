@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: StringAttributeSingleRelationship
 
+/// Stores one text value for a project and links it to its attribute declaration.
 @objc(StringAttributeSingleRelationship)
 final class StringAttributeSingleRelationship: NSManagedObject, AttributeSingleValueRelationship {
 

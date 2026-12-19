@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: EntryTagsEditView
 
+/// Edits an entry's tags using existing-path suggestions and creation of new tag paths.
 struct EntryTagsEditView: View {
 
     // MARK: - Properties

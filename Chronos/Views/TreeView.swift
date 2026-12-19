@@ -10,10 +10,7 @@ import CoreData
 
 // MARK: TreeView
 
-/// Undocumented.
-///
-/// - Todo: Document.
-///
+/// Browses a searchable entity hierarchy using either selection rows or navigation destinations.
 struct TreeView<Entity: NSManagedObject & Tree>: View {
 
     // MARK: - Static properties
@@ -50,6 +47,14 @@ struct TreeView<Entity: NSManagedObject & Tree>: View {
         _searchBinding = search
     }
 
+    /// Creates a hierarchy whose rows navigate to custom destinations.
+    ///
+    /// - Parameters:
+    ///   - root: The parent whose children to show, or `nil` for top-level entities.
+    ///   - depth: The number of levels to show, including the immediate children.
+    ///     `nil` allows all levels; an active search also traverses deeper levels.
+    ///   - hiddenEntities: Entities to omit from rows, without hiding their descendants.
+    ///   - content: Builds the destination for each visible entity.
     init<Content: View>(
             root: Entity? = nil,
             depth: Int? = nil,
@@ -58,6 +63,14 @@ struct TreeView<Entity: NSManagedObject & Tree>: View {
         self.init(entity: nil, root: root, depth: depth, hiddenEntities: hiddenEntities, content: content)
     }
 
+    /// Creates a hierarchy that updates a selection and dismisses after a short delay.
+    ///
+    /// - Parameters:
+    ///   - entity: The selected entity; a top-level clear row sets it to `nil`.
+    ///   - root: The parent whose children to show, or `nil` for top-level entities.
+    ///   - depth: The visible level count, or `nil` for all levels.
+    ///     An active search traverses beyond this limit.
+    ///   - hiddenEntities: Entities to omit from rows, without hiding their descendants.
     init(entity: Binding<Entity?>, root: Entity? = nil, depth: Int? = nil, hiddenEntities: [Entity]? = nil) {
         self.init(
                 entity: entity,
@@ -78,12 +91,16 @@ struct TreeView<Entity: NSManagedObject & Tree>: View {
     var searchBinding: Binding<String> { _searchBinding ?? $searchState }
     private var _searchBinding: Binding<String>? = nil
 
+    /// The parent of the displayed subtrees, or `nil` for the top-level hierarchy.
     let root: Entity?
 
+    /// Builds navigation destinations, or is `nil` to use selection-and-dismiss behavior.
     let content: ((Entity) -> AnyView)?
 
+    /// The remaining levels to display when no search term is active.
     let depth: Int
 
+    /// Entities excluded from rows; their descendants are still traversed.
     let hiddenEntities: [Entity]
 
     var body: some View {

@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: NumberAttributeChoiceDeclaration
 
+/// Defines a named project attribute with selectable floating-point values.
 @objc(NumberAttributeChoiceDeclaration)
 final class NumberAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: PersistenceController
 
+/// Owns the Chronos Core Data container and selects the shared application store.
 struct PersistenceController {
 
     // MARK: - Static properties
@@ -34,6 +35,10 @@ struct PersistenceController {
         #endif
     }()
 
+    /// The persistent store for UI tests, or the preview store when available for other launches.
+    ///
+    /// Preview data is available only in debug simulator builds.
+    /// All other launches use the persistent store.
     static var shared: PersistenceController {
         isRunningUITests ? _shared : preview ?? _shared
     }
@@ -56,6 +61,7 @@ struct PersistenceController {
 
     // MARK: - Properties
 
+    /// The loaded Chronos container whose view context automatically merges parent changes.
     let container: NSPersistentContainer
 
     private static var isRunningUITests: Bool {

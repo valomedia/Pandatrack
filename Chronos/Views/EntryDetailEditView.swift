@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: EntryDetailEditView
 
+/// Edits an entry's name, timing, project, and tags, including end time for completed entries.
 struct EntryDetailEditView<EntryType: Entry>: View {
 
     // MARK: - Properties

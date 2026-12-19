@@ -9,10 +9,12 @@ import SwiftUI
 
 // MARK: TagDetailView
 
+/// Edits a tag's name and parent and lists its subtags and directly tagged entries.
 struct TagDetailView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a tag editor and fetches entries carrying this exact tag, newest first.
     init(tag: Tag) {
         self._entries = FetchRequest(
                 sortDescriptors: [SortDescriptor(\.start, order: .reverse)],

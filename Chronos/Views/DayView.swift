@@ -11,6 +11,7 @@ import ObservedOptionalObject
 
 // MARK: DayView
 
+/// Summarizes a day's tracked time with a circular timeline and per-project totals.
 struct DayView: View {
 
     // MARK: - Static properties
@@ -32,6 +33,10 @@ struct DayView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a summary for entries strictly contained in the supplied interval.
+    ///
+    /// If `day` is `nil`, the timeline uses today and the fetch includes all entries
+    /// starting after today's midnight, without an upper bound.
     init(interval day: DateInterval? = nil) {
         self.day = day ?? DateInterval.today
 

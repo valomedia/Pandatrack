@@ -9,6 +9,7 @@ import SwiftUI
 
 // MARK: MissingFeatureView
 
+/// Explains that the selected feature is still under construction.
 struct MissingFeatureView: View {
 
     // MARK: - Properties

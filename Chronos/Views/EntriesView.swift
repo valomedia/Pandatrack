@@ -10,10 +10,18 @@ import CoreData
 
 // MARK: EntriesView
 
+/// Displays an entry section with detail navigation, continuation, deletion, and CSV sharing.
 struct EntriesView: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a section for the supplied entries in their existing order.
+    ///
+    /// - Parameters:
+    ///   - header: The localized section heading; defaults to "Entries".
+    ///   - entries: Completed entries to display and export as CSV.
+    ///   - isPrimaryContentForSharing: Whether to supply these entries to the main share action
+    ///     while visible; `nil` defaults to `false`.
     init(
             _ header: LocalizedStringKey = "Entries",
             entries: AnyRandomAccessCollection<CompletedEntry>,
@@ -26,7 +34,7 @@ struct EntriesView: View {
 
     // MARK: - Properties
 
-    /// The Content for the Section footer.
+    /// The localized title displayed in the section header.
     ///
     let header: LocalizedStringKey
 

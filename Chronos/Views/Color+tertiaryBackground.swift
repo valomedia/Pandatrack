@@ -13,7 +13,7 @@ extension Color {
 
     // MARK: + tertiaryBackground
 
-    /// The color for text tertiaryBackgrounds that contain primary content.
+    /// The adaptive system background color for content layered over secondary backgrounds.
     ///
     static var tertiaryBackground: Color {
         Color(UIColor.tertiarySystemBackground)

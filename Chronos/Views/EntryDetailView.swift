@@ -10,6 +10,7 @@ import CoreData
 
 // MARK: EntryDetailView
 
+/// Shows a completed entry's timing and metadata with controls to continue, edit, or delete it.
 struct EntryDetailView: View {
 
     // MARK: - Static properties

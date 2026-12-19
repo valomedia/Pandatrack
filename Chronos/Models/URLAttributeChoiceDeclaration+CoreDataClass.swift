@@ -9,6 +9,7 @@ import CoreData
 
 // MARK: URLAttributeChoiceDeclaration
 
+/// Defines a named project attribute with selectable URL values.
 @objc(URLAttributeChoiceDeclaration)
 final class URLAttributeChoiceDeclaration: BuiltinAttributeDeclaration {
 

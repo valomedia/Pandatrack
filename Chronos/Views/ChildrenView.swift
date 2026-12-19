@@ -10,10 +10,15 @@ import CoreData
 
 // MARK: ChildrenView
 
+/// Lists an entity's immediate children alphabetically as navigation links in a section.
 struct ChildrenView<Entity: NSManagedObject & Tree, Header: View, Content: View>: View {
 
     // MARK: - Life cycle methods
 
+    /// Creates a child section with custom destinations and a header.
+    ///
+    /// The section is omitted when `entity` has no children.
+    /// `content` builds each child's destination, and `header` builds the section heading.
     init(entity: Entity, @ViewBuilder content: @escaping (Entity) -> Content, header: @escaping () -> Header) {
         self.header = header
         self.entity = entity
@@ -22,6 +27,7 @@ struct ChildrenView<Entity: NSManagedObject & Tree, Header: View, Content: View>
 
     // MARK: - Properties
 
+    /// The parent whose immediate children appear in the section.
     let entity: Entity
 
     var body: some View {
@@ -42,8 +48,10 @@ struct ChildrenView<Entity: NSManagedObject & Tree, Header: View, Content: View>
 
     // MARK: - Methods
 
+    /// Builds the navigation destination for a child entity.
     let content: (Entity) -> Content
 
+    /// Builds the heading shown above the child links.
     let header: () -> Header
 
 }
@@ -53,10 +61,12 @@ struct ChildrenView<Entity: NSManagedObject & Tree, Header: View, Content: View>
 
 extension ChildrenView where Header == Text {
 
+    /// Creates a child section with a literal text heading and custom child destinations.
     init<S>(_ text: S, entity: Entity, content: @escaping (Entity) -> Content) where S: StringProtocol {
         self.init(entity: entity, content: content) { Text(text) }
     }
 
+    /// Creates a child section with a localized heading and custom child destinations.
     init(_ text: LocalizedStringKey, entity: Entity, content: @escaping (Entity) -> Content) {
         self.init(entity: entity, content: content) { Text(text) }
     }
